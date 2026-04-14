@@ -867,6 +867,22 @@
     #dj-play-btn:hover { background: rgba(255,105,0,1); }
     #dj-play-btn:active { transform: scale(0.97); }
     #dj-play-btn.playing { background: rgba(200,40,40,0.75); }
+
+    /* Ragas section in DJ panel */
+    .dj-ragas { padding: 0.6rem 1.2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .dj-ragas-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; }
+    .dj-ragas-label { font-family:'Syne',sans-serif; font-size:0.48rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.25); }
+    .dj-ragas-toggle { display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+    .dj-ragas-toggle-label { font-family:'Syne',sans-serif; font-size:0.42rem; font-weight:600; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.1em; }
+    .dj-ragas-switch { width:32px; height:17px; border-radius:9px; background:rgba(255,255,255,0.12); position:relative; transition:background 0.2s; flex-shrink:0; }
+    .dj-ragas-switch.on { background:rgba(255,105,0,0.7); }
+    .dj-ragas-switch::after { content:''; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#fff; transition:transform 0.2s; }
+    .dj-ragas-switch.on::after { transform:translateX(15px); }
+    .dj-raga-list { display:flex; flex-direction:column; gap:3px; }
+    .dj-raga-btn { font-family:'Syne',sans-serif; font-size:0.44rem; font-weight:700; letter-spacing:0.08em; color:rgba(255,255,255,0.28); background:none; cursor:pointer; border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:0.22rem 0.5rem; transition:all 0.14s; text-align:left; }
+    .dj-raga-btn:hover { color:rgba(255,255,255,0.65); border-color:rgba(255,105,0,0.4); }
+    .dj-raga-btn.sel { color:rgba(255,105,0,0.9); border-color:rgba(255,105,0,0.6); background:rgba(255,105,0,0.09); }
+    .dj-raga-btn .raga-hint { font-weight:400; color:rgba(255,255,255,0.18); margin-left:6px; font-size:0.38rem; }
   </style>
 </head>
 <body>
@@ -882,6 +898,7 @@
     <canvas id="pi-3d"   aria-hidden="true"></canvas>
     <div class="ambient"></div>
     <div class="scene">
+      <div id="game-hint" style="position:absolute;top:-38px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:0.72rem;color:rgba(255,105,0,0.55);letter-spacing:0.08em;font-weight:600;opacity:0;transition:opacity 1s ease;pointer-events:none;z-index:20;text-transform:uppercase">Tap Pi 3 times to play a game</div>
       <div class="steam"><span></span><span></span><span></span></div>
       <h1 class="name">Pi</h1>
     </div>
@@ -949,12 +966,12 @@
   <!-- ── FOOTER ───────────────────────────────────────────────────────── -->
   <footer>
     <div class="footer-inner">
+      <div class="eat-trigger-wrap" style="margin-bottom:2rem">
+        <button class="eat-trigger-btn" onclick="openEatOverlay()">What Should Pi Eat? →</button>
+      </div>
       <div class="footer-top">
         <div class="footer-brand">Pi</div>
         <p class="footer-tagline">Living intentionally. Standing out quietly.</p>
-      </div>
-      <div class="eat-trigger-wrap">
-        <button class="eat-trigger-btn" onclick="openEatOverlay()">What Should Pi Eat? →</button>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -1011,6 +1028,16 @@
         <div class="dj-presets" id="dj-presets-b"></div>
       </div>
       <div id="dj-grid-b"></div>
+    </div>
+    <div class="dj-ragas" id="dj-ragas-section">
+      <div class="dj-ragas-header">
+        <span class="dj-ragas-label">Ragas</span>
+        <div class="dj-ragas-toggle" id="raga-toggle">
+          <span class="dj-ragas-toggle-label" id="raga-toggle-label">Off</span>
+          <div class="dj-ragas-switch" id="raga-switch"></div>
+        </div>
+      </div>
+      <div class="dj-raga-list" id="raga-list" style="opacity:0.35;pointer-events:none"></div>
     </div>
     <div class="dj-controls">
       <button id="dj-play-btn">▶ PLAY</button>
@@ -1505,73 +1532,64 @@
     }
 
     function drawBars() {
-      const W    = canvas.width, H = canvas.height;
-      const GAP  = 3;
-      const barW = Math.floor((W - GAP * (NUM_BARS - 1)) / NUM_BARS);
-      const maxH = H * 0.32;
-      const BASE = 4;
-
-      // LEGO brick dimensions — small bricks so the column visibly grows
-      const brickH   = Math.max(3, Math.floor(barW * 0.22));
-      const brickGap = 1;
-      const studR    = Math.max(1.2, barW * 0.14);
-      const studH    = Math.max(1, brickH * 0.25);
+      const W = canvas.width, H = canvas.height;
+      const GAP = 4;
+      const barW = Math.max(4, Math.floor((W - GAP * (NUM_BARS - 1)) / NUM_BARS));
+      const maxH = H * 0.34;
+      const BASE = 3;
+      const radius = Math.min(barW / 2, 4);
 
       for (let i = 0; i < NUM_BARS; i++) {
-        barH[i] += (barT[i] - barH[i]) * 0.25;
-        barT[i] *= 0.93;
+        // Smooth interpolation — lerp factor gives buttery motion
+        barH[i] += (barT[i] - barH[i]) * 0.12;
+        barT[i] *= 0.96;
 
-        // Skip drawing above base when muted (no phantom animation)
         const raw = muted ? 0 : barH[i];
         const h   = BASE + raw * maxH;
         const x   = i * (barW + GAP);
+        const y   = H - h;
         const nr  = i / (NUM_BARS - 1);
         const [R, G, B] = instColor(currentInst, nr);
 
-        // Number of brick segments in this bar
-        const nBricks = Math.max(1, Math.round(h / (brickH + brickGap)));
+        // Gradient fill — bottom dim, top bright
+        const grad = cx.createLinearGradient(x, H, x, y);
+        grad.addColorStop(0, `rgba(${R},${G},${B},0.08)`);
+        grad.addColorStop(0.5, `rgba(${R},${G},${B},0.45)`);
+        grad.addColorStop(1, `rgba(${Math.min(255,R+40)},${Math.min(255,G+35)},${Math.min(255,B+30)},0.85)`);
 
-        for (let b = 0; b < nBricks; b++) {
-          const by = H - (b + 1) * (brickH + brickGap);
-          // Fade opacity: bottom bricks dimmer, top bricks brighter
-          const t  = nBricks > 1 ? b / (nBricks - 1) : 1;
-          const alpha = 0.18 + t * 0.67;
+        // Rounded rect bar
+        cx.beginPath();
+        cx.moveTo(x + radius, y);
+        cx.lineTo(x + barW - radius, y);
+        cx.quadraticCurveTo(x + barW, y, x + barW, y + radius);
+        cx.lineTo(x + barW, H);
+        cx.lineTo(x, H);
+        cx.lineTo(x, y + radius);
+        cx.quadraticCurveTo(x, y, x + radius, y);
+        cx.closePath();
+        cx.fillStyle = grad;
+        cx.fill();
 
-          // Brick body
-          const faceR = Math.min(255, R + 20);
-          const faceG = Math.min(255, G + 15);
-          const faceB = Math.min(255, B + 10);
-          cx.fillStyle = `rgba(${faceR},${faceG},${faceB},${alpha.toFixed(3)})`;
-          cx.fillRect(x, by, barW, brickH);
-
-          // Top edge highlight
-          cx.fillStyle = `rgba(${Math.min(255,R+50)},${Math.min(255,G+45)},${Math.min(255,B+40)},${(alpha*0.4).toFixed(3)})`;
-          cx.fillRect(x, by, barW, 1);
-
-          // Right edge shadow
-          cx.fillStyle = `rgba(0,0,0,${(alpha*0.25).toFixed(3)})`;
-          cx.fillRect(x + barW - 1, by, 1, brickH);
-
-          // Stud on top brick only (top of the column)
-          if (b === nBricks - 1) {
-            const sx = x + barW / 2;
-            const sy = by - studH * 0.5;
-            // Stud body
-            cx.fillStyle = `rgba(${R},${G},${B},${(alpha * 0.9).toFixed(3)})`;
-            cx.beginPath();
-            cx.ellipse(sx, sy, studR, studR * 0.5, 0, 0, Math.PI * 2);
-            cx.fill();
-            // Stud highlight
-            cx.fillStyle = `rgba(${Math.min(255,R+60)},${Math.min(255,G+55)},${Math.min(255,B+50)},${(alpha*0.35).toFixed(3)})`;
-            cx.beginPath();
-            cx.ellipse(sx - studR * 0.2, sy - studR * 0.15, studR * 0.45, studR * 0.22, 0, 0, Math.PI * 2);
-            cx.fill();
-          }
+        // Subtle glow on top of active bars
+        if (raw > 0.15) {
+          cx.shadowColor = `rgba(${R},${G},${B},${Math.min(0.5, raw * 0.6).toFixed(2)})`;
+          cx.shadowBlur = 8;
+          cx.fillStyle = `rgba(${Math.min(255,R+60)},${Math.min(255,G+50)},${Math.min(255,B+40)},0.6)`;
+          cx.beginPath();
+          cx.arc(x + barW / 2, y + 1, barW / 2 - 1, Math.PI, 0);
+          cx.fill();
+          cx.shadowBlur = 0;
         }
       }
     }
 
-    // ── EASTER EGG: 10 taps on "Pi" → Flappy Bird ────────────────────────────
+    // ── Game hint — appears after 3s ──────────────────────────────────────────
+    setTimeout(() => {
+      const gh = document.getElementById('game-hint');
+      if (gh) { gh.style.opacity = '1'; setTimeout(() => { gh.style.opacity = '0'; }, 6000); }
+    }, 3000);
+
+    // ── EASTER EGG: 3 taps on "Pi" → Flappy Bird ────────────────────────────
 
     let gameVisible = false;
     let tapCount    = 0;
@@ -3547,6 +3565,57 @@
     document.getElementById('dj-play-btn').addEventListener('click',  djTogglePlay);
     document.getElementById('dj-close-btn').addEventListener('click', toggleDjPanel);
   }
+
+  // ── RAGAS ─────────────────────────────────────────────────────────────────
+  const RAGAS = [
+    { name:'Yaman',    notes:['C3','D3','E3','F#3','G3','A3','B3','C4','D4','E4','F#4','G4','A4','B4','C5'], hint:'Evening · serene, devotional' },
+    { name:'Bhairav',  notes:['C3','Db3','E3','F3','G3','Ab3','B3','C4','Db4','E4','F4','G4','Ab4','B4','C5'], hint:'Dawn · intense, majestic' },
+    { name:'Darbari',  notes:['C3','D3','Eb3','F3','G3','Ab3','Bb3','C4','D4','Eb4','F4','G4','Ab4','Bb4','C5'], hint:'Night · deep, meditative' },
+    { name:'Bhimpalasi', notes:['C3','D3','Eb3','F3','G3','A3','Bb3','C4','D4','Eb4','F4','G4','A4','Bb4','C5'], hint:'Afternoon · longing, romantic' },
+    { name:'Malkauns', notes:['C3','Eb3','F3','Ab3','Bb3','C4','Eb4','F4','Ab4','Bb4','C5','Eb5','F5'], hint:'Midnight · powerful, pentatonic' },
+  ];
+  let ragaOn = false, activeRaga = null;
+
+  function renderRagaList() {
+    const list = document.getElementById('raga-list');
+    list.innerHTML = RAGAS.map((r,i) =>
+      `<button class="dj-raga-btn ${activeRaga===i?'sel':''}" data-raga="${i}">${r.name}<span class="raga-hint">${r.hint}</span></button>`
+    ).join('');
+    list.querySelectorAll('.dj-raga-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.raga);
+        activeRaga = (activeRaga === idx) ? null : idx;
+        renderRagaList();
+        applyRaga();
+      });
+    });
+  }
+
+  function applyRaga() {
+    if (ragaOn && activeRaga !== null) {
+      // Override all instrument scales with the selected raga notes
+      const notes = RAGAS[activeRaga].notes;
+      Object.keys(SESSION_MOOD).forEach(k => { SESSION_MOOD[k] = notes; });
+    } else {
+      // Restore original session moods
+      Object.keys(MOODS).forEach(k => {
+        SESSION_MOOD[k] = MOODS[k][Math.floor(Math.random() * MOODS[k].length)];
+      });
+    }
+  }
+
+  document.getElementById('raga-toggle').addEventListener('click', () => {
+    ragaOn = !ragaOn;
+    const sw = document.getElementById('raga-switch');
+    const lb = document.getElementById('raga-toggle-label');
+    const list = document.getElementById('raga-list');
+    sw.classList.toggle('on', ragaOn);
+    lb.textContent = ragaOn ? 'On' : 'Off';
+    list.style.opacity = ragaOn ? '1' : '0.35';
+    list.style.pointerEvents = ragaOn ? 'auto' : 'none';
+    applyRaga();
+  });
+  renderRagaList();
 
   document.getElementById('dj-tab').addEventListener('click', () => {
     toggleDjPanel();
