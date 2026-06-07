@@ -9,15 +9,34 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-start: #F4F7F4;
+      --bg-mid:   #F8F5EE;
+      --bg-end:   #EEF5F2;
+      --card:     #FFFFFF;
+      --green:    #3D8B6E;
+      --green-lt: #E0F0EA;
+      --amber:    #C8904A;
+      --amber-lt: #FBF0E0;
+      --dark:     #1A2218;
+      --muted:    #7A8C78;
+      --border:   rgba(61,139,110,0.14);
+      --shadow:   0 2px 12px rgba(26,34,24,0.07);
+      --shadow-lg: 0 6px 24px rgba(26,34,24,0.10);
+    }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     html { overflow-x: hidden; scroll-behavior: smooth; }
 
     body {
-      font-family: 'Syne', sans-serif;
-      background-color: #0D0C14;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--dark);
       cursor: none;
     }
 
@@ -30,7 +49,7 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      background-color: #0D0C14;
+      background-color: transparent;
     }
 
     .hero::after {
@@ -38,7 +57,7 @@
       position: absolute;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: 0.038;
+      opacity: 0.025;
       pointer-events: none;
       z-index: 2;
     }
@@ -47,7 +66,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.75) 100%);
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(244,247,244,0.45) 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -75,7 +94,7 @@
       position: absolute;
       width: 60vw; height: 60vw;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,105,0,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(61,139,110,0.07) 0%, transparent 70%);
       animation: breathe 7s ease-in-out infinite;
       pointer-events: none;
       z-index: 1;
@@ -139,7 +158,7 @@
       bottom: 3.5rem;
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(240,160,50,0.42);
+      color: rgba(122,140,120,0.7);
       font-size: 0.6rem;
       letter-spacing: 0.35em;
       text-transform: uppercase;
@@ -166,13 +185,13 @@
     .scroll-cue-line {
       width: 1px;
       height: 36px;
-      background: linear-gradient(to bottom, transparent, rgba(240,160,50,0.55));
+      background: linear-gradient(to bottom, transparent, rgba(61,139,110,0.45));
     }
     .scroll-cue-text {
       font-size: 0.58rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: rgba(240,160,50,0.55);
+      color: rgba(61,139,110,0.55);
     }
     @keyframes scrollPulse {
       0%, 100% { transform: translateX(-50%) translateY(0);   opacity: 0.6; }
@@ -231,20 +250,21 @@
       align-items: stretch;
       gap: 2px;
       z-index: 400;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 4px 5px;
+      box-shadow: var(--shadow);
       backdrop-filter: blur(12px);
     }
 
     .inst-btn {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.58rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.28);
+      color: var(--muted);
       background: none;
       border: none;
       cursor: pointer;
@@ -256,15 +276,15 @@
       white-space: nowrap;
       text-align: left;
     }
-    .inst-btn:hover  { color: rgba(255,255,255,0.6); }
+    .inst-btn:hover  { color: var(--dark); }
     .inst-btn.active {
-      color: rgba(240,160,50,0.95);
-      background: rgba(240,160,50,0.09);
+      color: var(--amber);
+      background: var(--amber-lt);
     }
 
     .vol-sep {
       height: 1px;
-      background: rgba(255,255,255,0.07);
+      background: var(--border);
       margin: 3px 2px;
     }
 
@@ -276,12 +296,12 @@
     }
 
     #mute-btn {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.55rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.28);
+      color: var(--muted);
       background: none;
       border: none;
       cursor: pointer;
@@ -291,15 +311,15 @@
       transition: color 0.2s;
       flex-shrink: 0;
     }
-    #mute-btn:hover     { color: rgba(255,255,255,0.6); }
-    #mute-btn.muted     { color: rgba(240,160,50,0.75); }
+    #mute-btn:hover     { color: var(--dark); }
+    #mute-btn.muted     { color: var(--amber); }
 
     #vol-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 58px;
       height: 2px;
-      background: rgba(255,255,255,0.12);
+      background: var(--border);
       border-radius: 2px;
       outline: none;
       cursor: pointer;
@@ -309,7 +329,7 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: rgba(240,160,50,0.75);
+      background: var(--amber);
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -317,11 +337,11 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: rgba(240,160,50,0.75);
+      background: var(--amber);
       cursor: pointer;
       border: none;
     }
-    #vol-slider:hover::-webkit-slider-thumb { background: rgba(240,160,50,1); }
+    #vol-slider:hover::-webkit-slider-thumb { background: rgba(200,144,74,1); }
 
     /* ── DRAGGABLE LIGHT BULB ────────────────────────────────────────────── */
 
@@ -387,7 +407,7 @@
       position: fixed;
       inset: 0;
       z-index: 800;
-      background: #080603;
+      background: #F4F7F4;
       cursor: none;
     }
 
@@ -396,24 +416,25 @@
     #game-close {
       position: absolute;
       top: 1.4rem; right: 1.4rem;
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.55rem; font-weight: 600;
       letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 8px; padding: 0.28rem 0.65rem;
       cursor: pointer; outline: none;
       transition: color 0.2s, border-color 0.2s;
       z-index: 810;
+      box-shadow: var(--shadow);
     }
-    #game-close:hover { color: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.16); }
+    #game-close:hover { color: var(--dark); border-color: rgba(61,139,110,0.3); }
 
     /* ── INTERESTS ───────────────────────────────────────────────────────── */
 
     .interests {
       padding: 7rem 2rem;
-      background-color: #0A0912;
+      background-color: transparent;
     }
 
     .section-inner {
@@ -426,14 +447,14 @@
       font-weight: 600;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: rgba(240,160,50,0.6);
+      color: var(--amber);
       margin-bottom: 1rem;
     }
 
     .section-title {
       font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 800;
-      color: rgba(245,212,138,0.92);
+      color: var(--dark);
       margin-bottom: 3.5rem;
       line-height: 1.1;
       letter-spacing: -0.025em;
@@ -446,29 +467,30 @@
     }
 
     .card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem 1.8rem;
+      box-shadow: var(--shadow);
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s;
       cursor: default;
     }
     .card:hover {
       transform: translateY(-5px);
-      border-color: rgba(240,160,50,0.2);
-      box-shadow: 0 20px 56px rgba(0,0,0,0.4);
+      border-color: rgba(61,139,110,0.3);
+      box-shadow: var(--shadow-lg);
     }
 
     .card-icon { font-size: 2.2rem; display: block; margin-bottom: 1.1rem; line-height: 1; }
-    .card-title { font-size: 1.05rem; font-weight: 800; color: rgba(255,255,255,0.88); margin-bottom: 0.45rem; letter-spacing: -0.01em; }
-    .card-desc  { font-size: 0.82rem; color: rgba(255,255,255,0.36); line-height: 1.65; font-weight: 400; }
+    .card-title { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 0.45rem; letter-spacing: -0.01em; }
+    .card-desc  { font-size: 0.82rem; color: var(--muted); line-height: 1.65; font-weight: 400; }
 
     /* ── FOOTER ──────────────────────────────────────────────────────────── */
 
     footer {
-      background-color: #08070F;
+      background-color: var(--card);
       padding: 4.5rem 2rem 2.5rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
+      border-top: 1px solid var(--border);
     }
 
     .footer-inner { max-width: 1080px; margin: 0 auto; }
@@ -487,7 +509,7 @@
       margin-bottom: 0.5rem;
     }
 
-    .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.32); }
+    .footer-tagline { font-size: 0.82rem; color: var(--muted); }
 
     .footer-cols {
       display: grid;
@@ -495,318 +517,332 @@
       gap: 2rem;
       padding-bottom: 3rem;
       margin-bottom: 2.5rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--border);
     }
     @media (max-width: 600px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
 
-    .footer-col-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.24); margin-bottom: 1.1rem; }
+    .footer-col-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.1rem; }
 
-    .footer-col a { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.48); text-decoration: none; margin-bottom: 0.65rem; transition: color 0.2s; }
-    .footer-col a:hover { color: rgba(240,160,50,0.9); }
+    .footer-col a { display: block; font-size: 0.85rem; color: var(--muted); text-decoration: none; margin-bottom: 0.65rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--green); }
 
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .footer-bottom span { font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 0.02em; }
+    .footer-bottom span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.02em; }
 
-    /* ── WHAT SHOULD PI EAT ─────────────────────────────────────────────── */
-
-    .eat-trigger-wrap { display:flex; justify-content:center; margin-bottom:2.8rem; }
-
-    .eat-trigger-btn {
-      font-family:'Syne',sans-serif; font-size:0.82rem; font-weight:800;
-      letter-spacing:0.06em; color:#08070F;
-      background:linear-gradient(135deg,#FF8C00,#FF4400);
-      border:none; border-radius:999px; padding:0.9rem 2.2rem;
-      cursor:pointer; outline:none;
-      transition:opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow:0 0 28px rgba(255,105,0,0.35);
-    }
-    .eat-trigger-btn:hover { opacity:0.88; transform:translateY(-2px); box-shadow:0 6px 36px rgba(255,105,0,0.5); }
-    .eat-trigger-btn:active { transform:scale(0.97); }
-
+    /* ── WHAT PI EATS OVERLAY ────────────────────────────────────────────────── */
     #eat-overlay {
-      display:none; position:fixed; inset:0; z-index:600;
-      background:rgba(8,7,15,0.97); backdrop-filter:blur(14px);
-      overflow-y:auto; padding:2rem 1rem; cursor:none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw; height: 100vh;
+      z-index: 9000;
+      display: none;
+      overflow-y: auto;
+      padding: 3rem 1.2rem;
+      background: linear-gradient(135deg, #EAF2EC 0%, #F2F8EE 50%, #E8F1EC 100%);
+      /* Sage/Mint palette scoped to the eat overlay */
+      --green:     #4E7D5C;
+      --green-lt:  #DFF0E5;
+      --amber:     #C28A42;
+      --amber-lt:  #F9EDD8;
+      --card:      #FFFFFF;
+      --dark:      #1B2D1D;
+      --muted:     #6A8B6D;
+      --border:    rgba(78,125,92,0.16);
+      --shadow:    0 2px 14px rgba(27,45,29,0.08);
+      --shadow-lg: 0 8px 32px rgba(27,45,29,0.14);
     }
-
-    #eat-close {
-      position:fixed; top:1.4rem; right:1.4rem;
-      font-family:'Syne',sans-serif; font-size:0.55rem; font-weight:600;
-      letter-spacing:0.14em; text-transform:uppercase;
-      color:rgba(255,255,255,0.22); background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.07); border-radius:8px;
-      padding:0.28rem 0.65rem; cursor:pointer; outline:none;
-      transition:color 0.2s, border-color 0.2s; z-index:610;
+    #eat-overlay.is-open {
+      display: block;
     }
-    #eat-close:hover { color:rgba(255,255,255,0.55); border-color:rgba(255,255,255,0.16); }
-
+    #eat-overlay, #eat-overlay * { cursor: auto; }
+    #eat-overlay button, #eat-overlay .eat-chip, #eat-overlay .eat-toggle-btn,
+    #eat-overlay .eat-vibe-chip, #eat-overlay .eat-other-row, #eat-overlay .eat-add-row,
+    #eat-overlay .eat-switch-btn, #eat-overlay #eat-close { cursor: pointer; }
+    #eat-overlay input, #eat-overlay textarea { cursor: text; }
+    #eat-overlay select { cursor: pointer; }
     .eat-card {
-      max-width:560px; margin:3rem auto 3rem;
-      background:rgba(255,255,255,0.03);
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:24px; padding:2.6rem 2.4rem;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      width: min(520px, 100%);
+      margin: 0 auto;
+      padding: 2.2rem 1.8rem 1.8rem;
+      position: relative;
     }
-    @media(max-width:560px){ .eat-card{ padding:1.8rem 1.4rem; margin:2rem auto; } }
-
-    .eat-progress { display:flex; gap:5px; margin-bottom:2rem; }
-    .eat-progress-dot {
-      flex:1; height:3px; border-radius:2px;
-      background:rgba(255,255,255,0.08); transition:background 0.3s;
+    #eat-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; font-family: 'Inter', sans-serif;
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 0;
     }
-    .eat-progress-dot.done   { background:rgba(255,105,0,0.65); }
-    .eat-progress-dot.active { background:rgba(255,105,0,1); }
+    #eat-close:hover { color: var(--dark); }
+    .eat-trigger-btn {
+      font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.04em; background: var(--green); color: #fff;
+      border: none; border-radius: 12px; padding: 0.55rem 1.1rem;
+      cursor: pointer; box-shadow: var(--shadow);
+    }
+    .eat-trigger-btn:hover { opacity: 0.88; }
 
+    /* Typography */
     .eat-eyebrow {
-      font-size:0.58rem; font-weight:600; letter-spacing:0.3em;
-      text-transform:uppercase; color:rgba(255,105,0,0.65); margin-bottom:0.55rem;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green); margin-bottom: 0.3rem; margin-top: 0;
     }
     .eat-title {
-      font-size:clamp(1.55rem,4vw,2.1rem); font-weight:800;
-      color:rgba(245,212,138,0.95); line-height:1.1;
-      letter-spacing:-0.025em; margin-bottom:0.4rem;
+      font-size: 1.5rem; font-weight: 800; color: var(--dark);
+      margin-bottom: 0.5rem; line-height: 1.2; margin-top: 0;
     }
-    .eat-sub { font-size:0.82rem; color:rgba(255,255,255,0.32); line-height:1.65; margin-bottom:1.8rem; }
-
-    .eat-field { margin-bottom:1.15rem; }
+    .eat-sub {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem;
+    }
     .eat-label {
-      display:block; font-size:0.66rem; font-weight:600;
-      letter-spacing:0.12em; text-transform:uppercase;
-      color:rgba(255,255,255,0.4); margin-bottom:0.42rem;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.35rem;
     }
+
+    /* Form */
+    .eat-field { margin-bottom: 0.9rem; }
+    .eat-row { display: flex; gap: 0.75rem; }
+    .eat-row .eat-field { flex: 1; }
     .eat-input, .eat-select, .eat-textarea {
-      width:100%; font-family:'Syne',sans-serif; font-size:0.88rem;
-      font-weight:400; color:rgba(255,255,255,0.88);
-      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
-      border-radius:10px; padding:0.65rem 0.85rem; outline:none;
-      transition:border-color 0.2s, background 0.2s; box-sizing:border-box;
-      -webkit-appearance:none;
+      width: 100%; font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      font-weight: 400; color: var(--dark);
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 0.6rem 0.75rem;
+      outline: none; transition: border-color 0.15s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04); box-sizing: border-box;
     }
-    .eat-input:focus, .eat-select:focus, .eat-textarea:focus {
-      border-color:rgba(255,105,0,0.55); background:rgba(255,105,0,0.04);
-    }
-    .eat-input::placeholder, .eat-textarea::placeholder { color:rgba(255,255,255,0.2); }
-    .eat-textarea { resize:vertical; min-height:68px; line-height:1.55; }
-    .eat-select option { background:#14111f; color:rgba(255,255,255,0.88); }
-
-    .eat-row { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; }
-    @media(max-width:440px){ .eat-row{ grid-template-columns:1fr; } }
-
-    .eat-chips { display:flex; flex-wrap:wrap; gap:7px; }
-    .eat-chip {
-      font-family:'Syne',sans-serif; font-size:0.74rem; font-weight:600;
-      color:rgba(255,255,255,0.44); background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.1); border-radius:999px;
-      padding:0.28rem 0.82rem; cursor:pointer;
-      transition:all 0.16s; user-select:none;
-    }
-    .eat-chip.selected {
-      color:rgba(255,105,0,0.95); background:rgba(255,105,0,0.1);
-      border-color:rgba(255,105,0,0.45);
-    }
-
-    .eat-toggle-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .eat-toggle-btn {
-      font-family:'Syne',sans-serif; font-size:0.82rem; font-weight:600;
-      color:rgba(255,255,255,0.38); background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.09); border-radius:12px;
-      padding:0.85rem; text-align:center; cursor:pointer;
-      transition:all 0.16s; user-select:none;
-    }
-    .eat-toggle-btn.selected {
-      color:rgba(255,105,0,0.95); background:rgba(255,105,0,0.08);
-      border-color:rgba(255,105,0,0.45);
-    }
-
-    .eat-range {
-      -webkit-appearance:none; appearance:none; width:100%;
-      height:3px; background:rgba(255,255,255,0.12); border-radius:2px; outline:none;
-    }
-    .eat-range::-webkit-slider-thumb {
-      -webkit-appearance:none; width:14px; height:14px;
-      border-radius:50%; background:rgba(255,105,0,0.9); cursor:pointer;
-    }
+    .eat-input:focus, .eat-select:focus, .eat-textarea:focus { border-color: var(--green); }
+    .eat-textarea { min-height: 80px; resize: vertical; }
+    .eat-range { width: 100%; accent-color: var(--green); margin: 0.4rem 0 0.2rem; }
     .eat-range-label {
-      display:flex; justify-content:space-between;
-      font-size:0.6rem; color:rgba(255,255,255,0.22); margin-top:5px;
+      display: flex; justify-content: space-between;
+      font-size: 0.6rem; color: var(--muted);
     }
 
-    .eat-nav {
-      display:flex; justify-content:space-between;
-      align-items:center; margin-top:2rem; gap:0.8rem;
+    /* Chips & toggles */
+    .eat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .eat-chip {
+      font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600;
+      color: var(--muted); background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 0.3rem 0.75rem; cursor: pointer; transition: all 0.15s; user-select: none;
     }
-    .eat-btn-back {
-      font-family:'Syne',sans-serif; font-size:0.74rem; font-weight:600;
-      letter-spacing:0.06em; color:rgba(255,255,255,0.28);
-      background:none; border:none; cursor:pointer; padding:0;
-      outline:none; transition:color 0.2s;
+    .eat-chip.selected { background: var(--green-lt); border-color: var(--green); color: var(--green); }
+    .eat-toggle-pair { display: flex; gap: 8px; }
+    .eat-toggle-btn {
+      flex: 1; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--muted); background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 0.55rem; text-align: center; cursor: pointer; transition: all 0.15s; user-select: none;
     }
-    .eat-btn-back:hover { color:rgba(255,255,255,0.6); }
+    .eat-toggle-btn.selected { background: var(--green-lt); border-color: var(--green); color: var(--green); }
+    .eat-vibe-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .eat-vibe-chip {
+      font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600;
+      color: var(--muted); background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 0.3rem 0.75rem; cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .eat-vibe-chip.selected { background: var(--green-lt); border-color: var(--green); color: var(--green); }
+
+    /* Navigation */
+    .eat-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; }
     .eat-btn-next {
-      font-family:'Syne',sans-serif; font-size:0.78rem; font-weight:800;
-      letter-spacing:0.08em; text-transform:uppercase; color:#08070F;
-      background:linear-gradient(135deg,#FF8C00,#FF5500);
-      border:none; border-radius:999px; padding:0.7rem 1.8rem;
-      cursor:pointer; outline:none; transition:opacity 0.2s, transform 0.18s;
+      font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.03em; background: var(--green); color: #fff;
+      border: none; border-radius: 12px; padding: 0.65rem 1.2rem; cursor: pointer;
+      transition: opacity 0.15s;
     }
-    .eat-btn-next:hover  { opacity:0.85; transform:scale(1.03); }
-    .eat-btn-next:active { transform:scale(0.97); }
+    .eat-btn-next:hover { opacity: 0.88; }
+    .eat-btn-back {
+      font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.03em; color: var(--muted);
+      background: none; border: none; cursor: pointer; padding: 0;
+    }
+    .eat-btn-back:hover { color: var(--dark); }
 
-    .eat-loading { text-align:center; padding:2.5rem 0; }
+    /* Progress */
+    .eat-progress { display: flex; gap: 6px; margin-bottom: 1.4rem; }
+    .eat-progress-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border); transition: all 0.2s;
+    }
+    .eat-progress-dot.done { background: var(--green); opacity: 0.45; }
+    .eat-progress-dot.active { background: var(--green); width: 18px; border-radius: 3px; opacity: 1; }
+
+    /* Loading */
+    .eat-loading { text-align: center; padding: 2rem 1rem; }
     .eat-loading-ring {
-      width:42px; height:42px;
-      border:3px solid rgba(255,105,0,0.14);
-      border-top-color:rgba(255,105,0,0.92);
-      border-radius:50%;
-      animation:eatSpin 0.75s linear infinite;
-      margin:0 auto 1.2rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid var(--green-lt);
+      border-top-color: var(--green);
+      animation: eat-spin 0.8s linear infinite;
+      margin: 0 auto 1.2rem;
     }
-    @keyframes eatSpin { to{ transform:rotate(360deg); } }
+    @keyframes eat-spin { to { transform: rotate(360deg); } }
 
-    .eat-result-dish {
-      font-size:clamp(1.35rem,3.8vw,1.9rem); font-weight:800;
-      color:rgba(245,212,138,0.98); margin-bottom:0.3rem; letter-spacing:-0.02em;
-    }
-    .eat-result-meta {
-      font-size:0.68rem; color:rgba(255,105,0,0.65);
-      letter-spacing:0.14em; text-transform:uppercase; margin-bottom:1.2rem;
-    }
-    .eat-result-macros { display:flex; gap:0.85rem; margin-bottom:1.4rem; flex-wrap:wrap; }
-    .eat-macro {
-      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-      border-radius:10px; padding:0.55rem 0.9rem; text-align:center; min-width:78px;
-    }
-    .eat-macro-val { font-size:1.05rem; font-weight:800; color:rgba(255,255,255,0.88); }
-    .eat-macro-label {
-      font-size:0.56rem; letter-spacing:0.1em; text-transform:uppercase;
-      color:rgba(255,255,255,0.26); margin-top:2px;
-    }
-    .eat-result-why  { font-size:0.84rem; color:rgba(255,255,255,0.44); line-height:1.65; }
-    .eat-result-where { margin-top:0.9rem; font-size:0.82rem; color:rgba(255,255,255,0.32); line-height:1.6; }
+    /* Result */
+    .eat-result-dish { font-size: 1.6rem; font-weight: 800; color: var(--green); line-height: 1.2; margin: 0.3rem 0 0.2rem; }
+    .eat-result-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .eat-result-macros { display: flex; gap: 8px; flex-wrap: wrap; margin: 0.9rem 0; }
+    .eat-macro { background: var(--green-lt); border-radius: 10px; padding: 0.45rem 0.7rem; flex: 1; min-width: 60px; text-align: center; }
+    .eat-macro-val { font-size: 0.85rem; font-weight: 800; color: var(--green); }
+    .eat-macro-label { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+    .eat-result-why { font-size: 0.82rem; color: var(--dark); line-height: 1.6; margin: 0.6rem 0; }
+    .eat-result-where { font-size: 0.78rem; color: var(--green); background: var(--green-lt); border-radius: 8px; padding: 0.5rem 0.75rem; line-height: 1.5; margin-top: 0.4rem; }
+
+    /* Profile home */
+    .eat-hero-card { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow-lg); margin-bottom: 0.65rem; border: 1.5px solid var(--border); }
+    .eat-hero-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+    .eat-av { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+    .eat-av-lg { width: 44px; height: 44px; font-size: 1.1rem; background: var(--green-lt); color: var(--green); }
+    .eat-av-sm { width: 26px; height: 26px; font-size: 0.68rem; background: var(--green-lt); color: var(--green); }
+    .eat-hero-info { flex: 1; min-width: 0; }
+    .eat-hero-name { font-size: 0.9rem; font-weight: 800; color: var(--dark); }
+    .eat-hero-sub { font-size: 0.62rem; color: var(--muted); margin-top: 1px; }
+    .eat-go-btn { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 0.4rem 0.85rem; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: 'Inter', sans-serif; flex-shrink: 0; }
+    .eat-go-btn:hover { opacity: 0.88; }
+    .eat-stat-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .eat-stat-chip { background: var(--green-lt); color: var(--green); border-radius: 20px; padding: 0.2rem 0.6rem; font-size: 0.62rem; font-weight: 600; }
+    .eat-stat-chip.eat-stat-amber { background: var(--amber-lt); color: var(--amber); }
+    .eat-other-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.65rem; border-radius: 10px; background: rgba(61,139,110,0.03); margin-bottom: 5px; border: 1px solid var(--border); }
+    .eat-other-name { font-size: 0.72rem; font-weight: 700; color: var(--dark); }
+    .eat-other-tag { font-size: 0.58rem; color: var(--muted); }
+    .eat-switch-btn { margin-left: auto; background: none; border: none; font-size: 0.65rem; color: var(--green); cursor: pointer; font-weight: 600; font-family: 'Inter', sans-serif; flex-shrink: 0; }
+    .eat-add-row { display: flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.65rem; border-radius: 10px; margin-top: 2px; border: 1.5px dashed rgba(61,139,110,0.3); font-size: 0.72rem; color: rgba(61,139,110,0.6); cursor: pointer; }
+    .eat-add-row:hover { border-color: var(--green); color: var(--green); }
+    .eat-plus { color: var(--green); font-size: 1rem; line-height: 1; }
 
     /* ── CONTENT OVERLAYS (Projects / Philosophy) ────────────────────── */
 
     #content-overlay {
       display:none; position:fixed; inset:0; z-index:650;
-      background:rgba(8,7,15,0.97); backdrop-filter:blur(14px);
+      background:rgba(244,247,244,0.97); backdrop-filter:blur(14px);
       overflow-y:auto; padding:2rem 1rem; cursor:none;
     }
     #content-close {
       position:fixed; top:1.4rem; right:1.4rem;
-      font-family:'Syne',sans-serif; font-size:0.55rem; font-weight:600;
+      font-family:'Inter',sans-serif; font-size:0.55rem; font-weight:600;
       letter-spacing:0.14em; text-transform:uppercase;
-      color:rgba(255,255,255,0.22); background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.07); border-radius:8px;
+      color:var(--muted); background:var(--card);
+      border:1px solid var(--border); border-radius:8px;
       padding:0.28rem 0.65rem; cursor:pointer; outline:none;
       transition:color 0.2s, border-color 0.2s; z-index:660;
+      box-shadow:var(--shadow);
     }
-    #content-close:hover { color:rgba(255,255,255,0.55); border-color:rgba(255,255,255,0.16); }
+    #content-close:hover { color:var(--dark); border-color:rgba(61,139,110,0.3); }
 
     .content-card {
       max-width:560px; margin:3rem auto 3rem;
-      background:rgba(255,255,255,0.03);
-      border:1px solid rgba(255,255,255,0.08);
+      background:var(--card);
+      border:1px solid var(--border);
       border-radius:24px; padding:2.6rem 2.4rem;
+      box-shadow:var(--shadow-lg);
     }
     @media(max-width:560px){ .content-card{ padding:1.8rem 1.4rem; margin:2rem auto; } }
 
     .content-eyebrow {
       font-size:0.58rem; font-weight:600; letter-spacing:0.3em;
-      text-transform:uppercase; color:rgba(255,105,0,0.65); margin-bottom:0.55rem;
+      text-transform:uppercase; color:var(--amber); margin-bottom:0.55rem;
     }
     .content-title {
       font-size:clamp(1.55rem,4vw,2.1rem); font-weight:800;
-      color:rgba(245,212,138,0.95); line-height:1.1; margin-bottom:1.4rem;
+      color:var(--dark); line-height:1.1; margin-bottom:1.4rem;
     }
     .content-body {
-      font-size:0.84rem; color:rgba(255,255,255,0.44); line-height:1.7; margin-bottom:1.2rem;
+      font-size:0.84rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem;
     }
     .content-quote {
-      border-left:3px solid rgba(255,105,0,0.4); padding:0.8rem 0 0.8rem 1.2rem;
+      border-left:3px solid var(--green); padding:0.8rem 0 0.8rem 1.2rem;
       margin-bottom:1.4rem;
     }
     .content-quote p {
-      font-size:0.95rem; font-style:italic; color:rgba(245,212,138,0.7); line-height:1.6;
+      font-size:0.95rem; font-style:italic; color:var(--dark); line-height:1.6;
       margin:0 0 0.4rem;
     }
     .content-quote cite {
-      font-size:0.72rem; font-style:normal; color:rgba(255,255,255,0.25);
+      font-size:0.72rem; font-style:normal; color:var(--muted);
       letter-spacing:0.08em;
     }
     .content-project {
       display:flex; gap:1rem; align-items:flex-start;
       padding:1rem; margin-bottom:0.8rem;
-      background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);
+      background:var(--green-lt); border:1px solid var(--border);
       border-radius:14px;
     }
     .content-project-icon { font-size:1.6rem; flex-shrink:0; margin-top:0.1rem; }
     .content-project-name {
-      font-size:0.88rem; font-weight:700; color:rgba(255,255,255,0.82); margin-bottom:0.25rem;
+      font-size:0.88rem; font-weight:700; color:var(--dark); margin-bottom:0.25rem;
     }
-    .content-project-desc { font-size:0.78rem; color:rgba(255,255,255,0.36); line-height:1.55; }
+    .content-project-desc { font-size:0.78rem; color:var(--muted); line-height:1.55; }
 
     /* ── DJ BOOTH ─────────────────────────────────────────────────────── */
 
     #dj-tab {
       position: fixed; right: 1.4rem; bottom: 1.8rem;
-      font-family: 'Syne', sans-serif; font-size: 0.56rem; font-weight: 700;
+      font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 700;
       letter-spacing: 0.16em; text-transform: uppercase;
-      color: rgba(255,255,255,0.5); cursor: none;
-      background: rgba(255,105,0,0.1); border: 1px solid rgba(255,105,0,0.28);
+      color: var(--muted); cursor: none;
+      background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 0.42rem 0.85rem;
       z-index: 450; backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
       transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
-    #dj-tab:hover { background: rgba(255,105,0,0.22); color: rgba(255,255,255,0.88); border-color: rgba(255,105,0,0.55); }
+    #dj-tab:hover { color: var(--dark); border-color: rgba(61,139,110,0.3); }
 
     #dj-panel {
       position: fixed; top: 0; right: 0; height: 100dvh; width: 344px;
-      background: rgba(9,8,17,0.98); border-left: 1px solid rgba(255,105,0,0.13);
+      background: var(--card); border-left: 1px solid var(--border);
       backdrop-filter: blur(20px); z-index: 450; cursor: none;
       transform: translateX(100%);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
     }
     #dj-panel.open { transform: translateX(0); }
 
     .dj-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 1.1rem 1.2rem 0.75rem;
-      border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0;
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
     .dj-title {
-      font-family: 'Syne', sans-serif; font-size: 0.58rem; font-weight: 800;
-      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,212,138,0.8);
+      font-family: 'Inter', sans-serif; font-size: 0.58rem; font-weight: 800;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--green);
     }
     .dj-close {
-      font-size: 1.1rem; color: rgba(255,255,255,0.28); background: none; border: none;
+      font-size: 1.1rem; color: var(--muted); background: none; border: none;
       cursor: none; padding: 0.15rem 0.4rem; line-height: 1;
       transition: color 0.15s; font-family: inherit;
     }
-    .dj-close:hover { color: rgba(255,255,255,0.65); }
+    .dj-close:hover { color: var(--dark); }
 
     .dj-bpm-row {
       display: flex; align-items: center; gap: 0.45rem;
-      padding: 0.7rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+      padding: 0.7rem 1.2rem; border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
     .dj-bpm-val {
-      font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800;
-      color: rgba(255,105,0,0.95); min-width: 2.8rem; text-align: center; line-height: 1;
+      font-family: 'Inter', sans-serif; font-size: 1.55rem; font-weight: 800;
+      color: var(--green); min-width: 2.8rem; text-align: center; line-height: 1;
     }
     .dj-bpm-btn {
-      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
-      color: rgba(255,255,255,0.38); background: none; cursor: none;
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 5px;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--muted); background: none; cursor: none;
+      border: 1px solid var(--border); border-radius: 5px;
       padding: 0.1rem 0.48rem; line-height: 1.4;
       transition: color 0.14s, border-color 0.14s; user-select: none;
     }
-    .dj-bpm-btn:hover { color: rgba(255,255,255,0.75); border-color: rgba(255,105,0,0.5); }
+    .dj-bpm-btn:hover { color: var(--dark); border-color: rgba(61,139,110,0.3); }
     #dj-bpm-slider {
-      flex: 1; accent-color: rgba(255,105,0,0.85); height: 2px; cursor: none;
+      flex: 1; accent-color: var(--green); height: 2px; cursor: none;
     }
     .dj-bpm-label {
-      font-family: 'Syne', sans-serif; font-size: 0.48rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.2);
+      font-family: 'Inter', sans-serif; font-size: 0.48rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
     }
 
     .dj-section {
@@ -816,73 +852,57 @@
       display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;
     }
     .dj-section-label {
-      font-family: 'Syne', sans-serif; font-size: 0.48rem; font-weight: 800;
-      letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25);
+      font-family: 'Inter', sans-serif; font-size: 0.48rem; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
       flex-shrink: 0;
     }
     .dj-presets { display: flex; gap: 3px; flex-wrap: wrap; }
     .dj-preset {
-      font-family: 'Syne', sans-serif; font-size: 0.44rem; font-weight: 700;
+      font-family: 'Inter', sans-serif; font-size: 0.44rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase;
-      color: rgba(255,255,255,0.28); background: none; cursor: none;
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;
+      color: var(--muted); background: none; cursor: none;
+      border: 1px solid var(--border); border-radius: 4px;
       padding: 0.16rem 0.42rem; transition: all 0.14s;
     }
-    .dj-preset:hover { color: rgba(255,255,255,0.65); border-color: rgba(255,105,0,0.4); }
-    .dj-preset.sel { color: rgba(255,105,0,0.9); border-color: rgba(255,105,0,0.6); background: rgba(255,105,0,0.09); }
+    .dj-preset:hover { color: var(--dark); border-color: rgba(61,139,110,0.3); }
+    .dj-preset.sel { color: var(--green); border-color: var(--green); background: var(--green-lt); }
 
     .dj-row { display: flex; align-items: center; gap: 0; margin-bottom: 3px; }
     .dj-row-label {
-      font-family: 'Syne', sans-serif; font-size: 0.42rem; font-weight: 700;
+      font-family: 'Inter', sans-serif; font-size: 0.42rem; font-weight: 700;
       letter-spacing: 0.06em; text-transform: uppercase;
-      color: rgba(255,255,255,0.2); width: 38px; flex-shrink: 0;
+      color: var(--muted); width: 38px; flex-shrink: 0;
     }
     .dj-steps { display: grid; grid-template-columns: repeat(16, 1fr); gap: 1.5px; flex: 1; }
     .dj-step {
       aspect-ratio: 1; border-radius: 2px;
-      background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.08);
+      background: var(--green-lt); border: 1px solid var(--border);
       cursor: none; transition: background 0.08s;
     }
-    .dj-step:hover { background: rgba(255,255,255,0.13); }
+    .dj-step:hover { background: rgba(61,139,110,0.12); }
     /* quarter-note beat marker */
-    .dj-step:nth-child(4n+1) { border-left-color: rgba(255,255,255,0.18); }
+    .dj-step:nth-child(4n+1) { border-left-color: rgba(61,139,110,0.28); }
     .dj-step.on {
-      background: rgba(255,105,0,0.68); border-color: rgba(255,105,0,0.88);
-      box-shadow: 0 0 4px rgba(255,105,0,0.35);
+      background: rgba(61,139,110,0.65); border-color: var(--green);
+      box-shadow: 0 0 4px rgba(61,139,110,0.28);
     }
-    .dj-step.now { border-color: rgba(255,210,100,0.55); background: rgba(255,255,255,0.04); }
-    .dj-step.on.now { background: rgba(255,160,45,0.95); box-shadow: 0 0 7px rgba(255,150,30,0.55); }
+    .dj-step.now { border-color: var(--amber); background: rgba(200,144,74,0.06); }
+    .dj-step.on.now { background: rgba(61,139,110,0.88); box-shadow: 0 0 7px rgba(61,139,110,0.40); }
 
     .dj-controls {
-      padding: 0.7rem 1.2rem 1.2rem; border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 0.7rem 1.2rem 1.2rem; border-top: 1px solid var(--border);
       flex-shrink: 0;
     }
     #dj-play-btn {
-      width: 100%; font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 800;
+      width: 100%; font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 800;
       letter-spacing: 0.22em; text-transform: uppercase;
-      color: #fff; background: rgba(255,105,0,0.88); border: none;
+      color: #fff; background: var(--green); border: none;
       border-radius: 8px; padding: 0.72rem; cursor: none;
       transition: background 0.15s, transform 0.1s;
     }
-    #dj-play-btn:hover { background: rgba(255,105,0,1); }
+    #dj-play-btn:hover { opacity: 0.88; }
     #dj-play-btn:active { transform: scale(0.97); }
-    #dj-play-btn.playing { background: rgba(200,40,40,0.75); }
-
-    /* Ragas section in DJ panel */
-    .dj-ragas { padding: 0.6rem 1.2rem; border-top: 1px solid rgba(255,255,255,0.05); }
-    .dj-ragas-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; }
-    .dj-ragas-label { font-family:'Syne',sans-serif; font-size:0.48rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.25); }
-    .dj-ragas-toggle { display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
-    .dj-ragas-toggle-label { font-family:'Syne',sans-serif; font-size:0.42rem; font-weight:600; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.1em; }
-    .dj-ragas-switch { width:32px; height:17px; border-radius:9px; background:rgba(255,255,255,0.12); position:relative; transition:background 0.2s; flex-shrink:0; }
-    .dj-ragas-switch.on { background:rgba(255,105,0,0.7); }
-    .dj-ragas-switch::after { content:''; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#fff; transition:transform 0.2s; }
-    .dj-ragas-switch.on::after { transform:translateX(15px); }
-    .dj-raga-list { display:flex; flex-direction:column; gap:3px; }
-    .dj-raga-btn { font-family:'Syne',sans-serif; font-size:0.44rem; font-weight:700; letter-spacing:0.08em; color:rgba(255,255,255,0.28); background:none; cursor:pointer; border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:0.22rem 0.5rem; transition:all 0.14s; text-align:left; }
-    .dj-raga-btn:hover { color:rgba(255,255,255,0.65); border-color:rgba(255,105,0,0.4); }
-    .dj-raga-btn.sel { color:rgba(255,105,0,0.9); border-color:rgba(255,105,0,0.6); background:rgba(255,105,0,0.09); }
-    .dj-raga-btn .raga-hint { font-weight:400; color:rgba(255,255,255,0.18); margin-left:6px; font-size:0.38rem; }
+    #dj-play-btn.playing { background: rgba(180,50,50,0.75); }
   </style>
 </head>
 <body>
@@ -898,7 +918,6 @@
     <canvas id="pi-3d"   aria-hidden="true"></canvas>
     <div class="ambient"></div>
     <div class="scene">
-      <div id="game-hint" style="position:absolute;top:-38px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:0.72rem;color:rgba(255,105,0,0.55);letter-spacing:0.08em;font-weight:600;opacity:0;transition:opacity 1s ease;pointer-events:none;z-index:20;text-transform:uppercase">Tap Pi 3 times to play a game</div>
       <div class="steam"><span></span><span></span><span></span></div>
       <h1 class="name">Pi</h1>
     </div>
@@ -966,12 +985,12 @@
   <!-- ── FOOTER ───────────────────────────────────────────────────────── -->
   <footer>
     <div class="footer-inner">
-      <div class="eat-trigger-wrap" style="margin-bottom:2rem">
-        <button class="eat-trigger-btn" onclick="openEatOverlay()">What Should Pi Eat? →</button>
-      </div>
       <div class="footer-top">
         <div class="footer-brand">Pi</div>
         <p class="footer-tagline">Living intentionally. Standing out quietly.</p>
+      </div>
+      <div class="eat-trigger-wrap">
+        <button class="eat-trigger-btn" onclick="openEatOverlay()">What Should Pi Eat? →</button>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -1028,16 +1047,6 @@
         <div class="dj-presets" id="dj-presets-b"></div>
       </div>
       <div id="dj-grid-b"></div>
-    </div>
-    <div class="dj-ragas" id="dj-ragas-section">
-      <div class="dj-ragas-header">
-        <span class="dj-ragas-label">Ragas</span>
-        <div class="dj-ragas-toggle" id="raga-toggle">
-          <span class="dj-ragas-toggle-label" id="raga-toggle-label">Off</span>
-          <div class="dj-ragas-switch" id="raga-switch"></div>
-        </div>
-      </div>
-      <div class="dj-raga-list" id="raga-list" style="opacity:0.35;pointer-events:none"></div>
     </div>
     <div class="dj-controls">
       <button id="dj-play-btn">▶ PLAY</button>
@@ -1532,64 +1541,73 @@
     }
 
     function drawBars() {
-      const W = canvas.width, H = canvas.height;
-      const GAP = 4;
-      const barW = Math.max(4, Math.floor((W - GAP * (NUM_BARS - 1)) / NUM_BARS));
-      const maxH = H * 0.34;
-      const BASE = 3;
-      const radius = Math.min(barW / 2, 4);
+      const W    = canvas.width, H = canvas.height;
+      const GAP  = 3;
+      const barW = Math.floor((W - GAP * (NUM_BARS - 1)) / NUM_BARS);
+      const maxH = H * 0.32;
+      const BASE = 4;
+
+      // LEGO brick dimensions — small bricks so the column visibly grows
+      const brickH   = Math.max(3, Math.floor(barW * 0.22));
+      const brickGap = 1;
+      const studR    = Math.max(1.2, barW * 0.14);
+      const studH    = Math.max(1, brickH * 0.25);
 
       for (let i = 0; i < NUM_BARS; i++) {
-        // Smooth interpolation — lerp factor gives buttery motion
-        barH[i] += (barT[i] - barH[i]) * 0.12;
-        barT[i] *= 0.96;
+        barH[i] += (barT[i] - barH[i]) * 0.25;
+        barT[i] *= 0.93;
 
+        // Skip drawing above base when muted (no phantom animation)
         const raw = muted ? 0 : barH[i];
         const h   = BASE + raw * maxH;
         const x   = i * (barW + GAP);
-        const y   = H - h;
         const nr  = i / (NUM_BARS - 1);
         const [R, G, B] = instColor(currentInst, nr);
 
-        // Gradient fill — bottom dim, top bright
-        const grad = cx.createLinearGradient(x, H, x, y);
-        grad.addColorStop(0, `rgba(${R},${G},${B},0.08)`);
-        grad.addColorStop(0.5, `rgba(${R},${G},${B},0.45)`);
-        grad.addColorStop(1, `rgba(${Math.min(255,R+40)},${Math.min(255,G+35)},${Math.min(255,B+30)},0.85)`);
+        // Number of brick segments in this bar
+        const nBricks = Math.max(1, Math.round(h / (brickH + brickGap)));
 
-        // Rounded rect bar
-        cx.beginPath();
-        cx.moveTo(x + radius, y);
-        cx.lineTo(x + barW - radius, y);
-        cx.quadraticCurveTo(x + barW, y, x + barW, y + radius);
-        cx.lineTo(x + barW, H);
-        cx.lineTo(x, H);
-        cx.lineTo(x, y + radius);
-        cx.quadraticCurveTo(x, y, x + radius, y);
-        cx.closePath();
-        cx.fillStyle = grad;
-        cx.fill();
+        for (let b = 0; b < nBricks; b++) {
+          const by = H - (b + 1) * (brickH + brickGap);
+          // Fade opacity: bottom bricks dimmer, top bricks brighter
+          const t  = nBricks > 1 ? b / (nBricks - 1) : 1;
+          const alpha = 0.18 + t * 0.67;
 
-        // Subtle glow on top of active bars
-        if (raw > 0.15) {
-          cx.shadowColor = `rgba(${R},${G},${B},${Math.min(0.5, raw * 0.6).toFixed(2)})`;
-          cx.shadowBlur = 8;
-          cx.fillStyle = `rgba(${Math.min(255,R+60)},${Math.min(255,G+50)},${Math.min(255,B+40)},0.6)`;
-          cx.beginPath();
-          cx.arc(x + barW / 2, y + 1, barW / 2 - 1, Math.PI, 0);
-          cx.fill();
-          cx.shadowBlur = 0;
+          // Brick body
+          const faceR = Math.min(255, R + 20);
+          const faceG = Math.min(255, G + 15);
+          const faceB = Math.min(255, B + 10);
+          cx.fillStyle = `rgba(${faceR},${faceG},${faceB},${alpha.toFixed(3)})`;
+          cx.fillRect(x, by, barW, brickH);
+
+          // Top edge highlight
+          cx.fillStyle = `rgba(${Math.min(255,R+50)},${Math.min(255,G+45)},${Math.min(255,B+40)},${(alpha*0.4).toFixed(3)})`;
+          cx.fillRect(x, by, barW, 1);
+
+          // Right edge shadow
+          cx.fillStyle = `rgba(0,0,0,${(alpha*0.25).toFixed(3)})`;
+          cx.fillRect(x + barW - 1, by, 1, brickH);
+
+          // Stud on top brick only (top of the column)
+          if (b === nBricks - 1) {
+            const sx = x + barW / 2;
+            const sy = by - studH * 0.5;
+            // Stud body
+            cx.fillStyle = `rgba(${R},${G},${B},${(alpha * 0.9).toFixed(3)})`;
+            cx.beginPath();
+            cx.ellipse(sx, sy, studR, studR * 0.5, 0, 0, Math.PI * 2);
+            cx.fill();
+            // Stud highlight
+            cx.fillStyle = `rgba(${Math.min(255,R+60)},${Math.min(255,G+55)},${Math.min(255,B+50)},${(alpha*0.35).toFixed(3)})`;
+            cx.beginPath();
+            cx.ellipse(sx - studR * 0.2, sy - studR * 0.15, studR * 0.45, studR * 0.22, 0, 0, Math.PI * 2);
+            cx.fill();
+          }
         }
       }
     }
 
-    // ── Game hint — appears after 3s ──────────────────────────────────────────
-    setTimeout(() => {
-      const gh = document.getElementById('game-hint');
-      if (gh) { gh.style.opacity = '1'; setTimeout(() => { gh.style.opacity = '0'; }, 6000); }
-    }, 3000);
-
-    // ── EASTER EGG: 3 taps on "Pi" → Flappy Bird ────────────────────────────
+    // ── EASTER EGG: 10 taps on "Pi" → Flappy Bird ────────────────────────────
 
     let gameVisible = false;
     let tapCount    = 0;
@@ -1704,12 +1722,12 @@
             const sliceY = innerHeight * (0.25 + Math.random() * 0.5);
             const sliceH = 3 + Math.random() * 12;
             const shift  = (Math.random() - 0.5) * 28 * decay;
-            actx.fillStyle = `rgba(220,188,129,${(0.15 * decay).toFixed(3)})`;
+            actx.fillStyle = `rgba(61,139,110,${(0.12 * decay).toFixed(3)})`;
             actx.fillRect(shift, sliceY, ac.width, sliceH);
           }
           if (Math.random() < 0.15) {
             const sliceY = innerHeight * (0.25 + Math.random() * 0.5);
-            actx.fillStyle = `rgba(29,156,202,${(0.10 * decay).toFixed(3)})`;
+            actx.fillStyle = `rgba(200,144,74,${(0.08 * decay).toFixed(3)})`;
             actx.fillRect(0, sliceY, ac.width, 2 + Math.random() * 6);
           }
           requestAnimationFrame(animStep);
@@ -1944,13 +1962,13 @@
       // Far stars
       for (const s of bgStars) {
         s.x -= spd * 0.1; if (s.x < -5) s.x = W + 5 + Math.random() * 40;
-        ctx.globalAlpha = s.a; ctx.fillStyle = '#F0A030';
+        ctx.globalAlpha = s.a; ctx.fillStyle = '#C8904A';
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
       // Mid clouds
       for (const c of bgClouds) {
         c.x -= spd * 0.2; if (c.x + c.w < 0) c.x = W + Math.random() * 60;
-        ctx.globalAlpha = c.a; ctx.fillStyle = '#1a1824';
+        ctx.globalAlpha = c.a; ctx.fillStyle = '#E0F0EA';
         ctx.beginPath(); ctx.ellipse(c.x, c.y, c.w / 2, c.h / 2, 0, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -2281,11 +2299,11 @@
       ctx.save();
       applyShake(ctx);
 
-      ctx.fillStyle = '#0D0C14';
+      ctx.fillStyle = '#F4F7F4';
       ctx.fillRect(0, 0, W, H);
 
       const ag = ctx.createRadialGradient(W*.5, H*.5, 0, W*.5, H*.5, W*.55);
-      ag.addColorStop(0, 'rgba(255,105,0,0.06)');
+      ag.addColorStop(0, 'rgba(61,139,110,0.05)');
       ag.addColorStop(1, 'transparent');
       ctx.fillStyle = ag;
       ctx.fillRect(0, 0, W, H);
@@ -2303,20 +2321,20 @@
 
           // Top pipe body — gradient left-to-right
           const tpg = ctx.createLinearGradient(p.x, 0, p.x + FB.PW, 0);
-          tpg.addColorStop(0, '#2e623a'); tpg.addColorStop(0.3, '#244f2e'); tpg.addColorStop(1, '#1b3d23');
+          tpg.addColorStop(0, '#3D8B6E'); tpg.addColorStop(0.3, '#2d7059'); tpg.addColorStop(1, '#245a47');
           ctx.fillStyle = tpg;
           ctx.fillRect(p.x, 0, FB.PW, p.topH - ch);
 
           // Top pipe cap — rounded
-          ctx.fillStyle = '#2a5c34';
+          ctx.fillStyle = '#348060';
           fbRoundRect(ctx, p.x - cap, p.topH - ch, FB.PW + cap * 2, ch, 4);
           ctx.fill();
           // Cap highlight
-          ctx.fillStyle = 'rgba(60,120,70,0.4)';
+          ctx.fillStyle = 'rgba(80,160,120,0.4)';
           ctx.fillRect(p.x - cap + 3, p.topH - ch + 2, FB.PW + cap * 2 - 6, 3);
 
           // Pipe highlight strip
-          ctx.fillStyle = 'rgba(60,120,70,0.25)';
+          ctx.fillStyle = 'rgba(80,160,120,0.25)';
           ctx.fillRect(p.x + 4, 1, 5, p.topH - ch - 1);
 
           // Inner shadow at gap opening (top)
@@ -2332,10 +2350,10 @@
           ctx.fillRect(p.x - cap - 8, p.topH, FB.PW + cap * 2 + 16, FB.GAP);
 
           // Bottom pipe cap — rounded
-          ctx.fillStyle = '#2a5c34';
+          ctx.fillStyle = '#348060';
           fbRoundRect(ctx, p.x - cap, botY, FB.PW + cap * 2, ch, 4);
           ctx.fill();
-          ctx.fillStyle = 'rgba(60,120,70,0.4)';
+          ctx.fillStyle = 'rgba(80,160,120,0.4)';
           ctx.fillRect(p.x - cap + 3, botY + ch - 5, FB.PW + cap * 2 - 6, 3);
 
           // Inner shadow at gap opening (bottom)
@@ -2346,10 +2364,10 @@
 
           // Bottom pipe body — gradient
           const bpg = ctx.createLinearGradient(p.x, 0, p.x + FB.PW, 0);
-          bpg.addColorStop(0, '#2e623a'); bpg.addColorStop(0.3, '#244f2e'); bpg.addColorStop(1, '#1b3d23');
+          bpg.addColorStop(0, '#3D8B6E'); bpg.addColorStop(0.3, '#2d7059'); bpg.addColorStop(1, '#245a47');
           ctx.fillStyle = bpg;
           ctx.fillRect(p.x, botY + ch, FB.PW, H - FB.FLOOR - botY - ch);
-          ctx.fillStyle = 'rgba(60,120,70,0.25)';
+          ctx.fillStyle = 'rgba(80,160,120,0.25)';
           ctx.fillRect(p.x + 4, botY + ch, 5, H - FB.FLOOR - botY - ch);
         }
       }
@@ -2373,9 +2391,9 @@
       }
 
       // Floor
-      ctx.fillStyle = '#121008';
+      ctx.fillStyle = '#D8E8D4';
       ctx.fillRect(0, H - FB.FLOOR, W, FB.FLOOR);
-      ctx.fillStyle = 'rgba(240,160,50,0.10)';
+      ctx.fillStyle = 'rgba(61,139,110,0.22)';
       ctx.fillRect(0, H - FB.FLOOR, W, 1);
 
       // Bird
@@ -2386,7 +2404,7 @@
 
       // Death flash overlay
       if (flashAlpha > 0) {
-        ctx.fillStyle = `rgba(255,255,255,${flashAlpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(200,144,74,${flashAlpha.toFixed(3)})`;
         ctx.fillRect(0, 0, W, H);
       }
 
@@ -2396,16 +2414,16 @@
         const popScale = 1 + scorePop * 0.35;
         const sz = Math.round(baseSz * popScale);
         ctx.save();
-        ctx.font = `800 ${sz}px Syne, sans-serif`;
+        ctx.font = `800 ${sz}px Inter, sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(244,247,244,0.7)'; ctx.lineWidth = 5;
         ctx.strokeText(FB.score, W/2, 22);
         // Golden glow when score is best
         if (FB.score > 0 && FB.score >= FB.best) {
-          ctx.shadowColor = 'rgba(255,180,40,0.5)';
+          ctx.shadowColor = 'rgba(200,144,74,0.5)';
           ctx.shadowBlur = 12;
         }
-        ctx.fillStyle = scorePop > 0.3 ? 'rgba(255,220,80,0.98)' : 'rgba(255,255,255,0.92)';
+        ctx.fillStyle = scorePop > 0.3 ? 'rgba(200,144,74,0.98)' : 'rgba(26,34,24,0.88)';
         ctx.fillText(FB.score, W/2, 22);
         ctx.shadowBlur = 0;
         ctx.restore();
@@ -2417,10 +2435,10 @@
         const lAlpha = FB.levelUpShow > 0.7 ? 1 : FB.levelUpShow / 0.7;
         ctx.globalAlpha = lAlpha * 0.92;
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.font = `800 ${Math.round(H * 0.035)}px Syne, sans-serif`;
-        ctx.shadowColor = 'rgba(255,105,0,0.5)';
+        ctx.font = `800 ${Math.round(H * 0.035)}px Inter, sans-serif`;
+        ctx.shadowColor = 'rgba(61,139,110,0.4)';
         ctx.shadowBlur = 10;
-        ctx.fillStyle = 'rgba(255,105,0,0.9)';
+        ctx.fillStyle = 'rgba(61,139,110,0.9)';
         ctx.fillText('LEVEL ' + FB.level, W / 2, 68);
         ctx.shadowBlur = 0;
         ctx.restore();
@@ -2429,9 +2447,9 @@
       // Level indicator (small, top-left)
       if ((FB.state === 'playing' || FB.state === 'dead') && FB.level > 1) {
         ctx.save();
-        ctx.font = '600 10px Syne, sans-serif';
+        ctx.font = '600 10px Inter, sans-serif';
         ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillStyle = 'rgba(255,105,0,0.35)';
+        ctx.fillStyle = 'rgba(61,139,110,0.45)';
         ctx.fillText('LV ' + FB.level, 14, 14);
         ctx.restore();
       }
@@ -2443,11 +2461,11 @@
       if (FB.state === 'ready') {
         ctx.save();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = `600 13px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(240,160,50,0.72)';
+        ctx.font = `600 13px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(61,139,110,0.72)';
         ctx.fillText('PRESS SPACE TO FLAP', W/2, H/2 + 76);
-        ctx.font = `400 10px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.font = `400 10px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(122,140,120,0.55)';
         ctx.fillText('CLICK ALSO WORKS  ·  ESC TO EXIT', W/2, H/2 + 96);
         ctx.restore();
       }
@@ -2461,32 +2479,32 @@
         }
 
         ctx.save();
-        ctx.fillStyle = 'rgba(0,0,0,0.64)';
+        ctx.fillStyle = 'rgba(244,247,244,0.82)';
         ctx.fillRect(0, 0, W, H);
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
         // Title
-        ctx.font = `800 ${Math.round(H*0.050)}px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,105,0,0.95)';
+        ctx.font = `800 ${Math.round(H*0.050)}px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(61,139,110,0.95)';
         ctx.fillText('GAME OVER', W/2, H/2 - 148);
 
         // Score + player
-        ctx.font = `800 ${Math.round(H*0.064)}px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,255,255,0.94)';
+        ctx.font = `800 ${Math.round(H*0.064)}px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(26,34,24,0.92)';
         ctx.fillText(FB.score, W/2, H/2 - 96);
-        ctx.font = `400 ${Math.round(H*0.018)}px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,255,255,0.30)';
+        ctx.font = `400 ${Math.round(H*0.018)}px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(122,140,120,0.70)';
         const pLabel = (FB.playerName || 'Anonymous').toUpperCase();
         const lvlLabel = FB.level > 1 ? `  ·  LV ${FB.level}` : '';
         ctx.fillText(`${FB.diff.toUpperCase()}  ·  ${pLabel}${lvlLabel}`, W/2, H/2 - 64);
 
         // Divider
-        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillStyle = 'rgba(61,139,110,0.14)';
         ctx.fillRect(W/2 - 150, H/2 - 44, 300, 1);
 
         // Leaderboard header
-        ctx.font = `600 9px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,105,0,0.55)';
+        ctx.font = `600 9px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(61,139,110,0.65)';
         ctx.fillText('LEADERBOARD', W/2, H/2 - 26);
 
         // Leaderboard rows
@@ -2499,9 +2517,9 @@
                         entry.score === FB.lastEntry.score &&
                         entry.diff  === FB.lastEntry.diff;
           const alpha = isMe ? 0.96 : Math.max(0.22, 0.72 - i * 0.08);
-          const col   = isMe ? `rgba(255,105,0,${alpha})` : `rgba(255,255,255,${alpha})`;
+          const col   = isMe ? `rgba(61,139,110,${alpha})` : `rgba(26,34,24,${alpha})`;
 
-          ctx.font = `${isMe ? 700 : 400} ${Math.round(H*0.017)}px Syne, sans-serif`;
+          ctx.font = `${isMe ? 700 : 400} ${Math.round(H*0.017)}px Inter, sans-serif`;
           ctx.fillStyle = col;
 
           // Rank
@@ -2516,14 +2534,14 @@
           ctx.fillText(entry.score, W/2 + 118, y);
           // Diff initial
           ctx.textAlign = 'center';
-          ctx.font = `400 9px Syne, sans-serif`;
-          ctx.fillStyle = isMe ? `rgba(255,105,0,${alpha * 0.55})` : `rgba(255,255,255,${alpha * 0.35})`;
+          ctx.font = `400 9px Inter, sans-serif`;
+          ctx.fillStyle = isMe ? `rgba(61,139,110,${alpha * 0.55})` : `rgba(122,140,120,${alpha * 0.55})`;
           ctx.fillText(entry.diff[0].toUpperCase(), W/2 + 138, y);
         });
 
         if (rows.length === 0) {
-          ctx.font = `400 11px Syne, sans-serif`;
-          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.font = `400 11px Inter, sans-serif`;
+          ctx.fillStyle = 'rgba(122,140,120,0.50)';
           ctx.textAlign = 'center';
           ctx.fillText('no scores yet', W/2, H/2 + 14);
         }
@@ -2540,21 +2558,21 @@
           const isCurrent = FB.diff === k;
           const ho = deadDiffHover === k;
 
-          ctx.fillStyle = isCurrent ? 'rgba(255,105,0,0.18)' : ho ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)';
-          ctx.strokeStyle = isCurrent ? 'rgba(255,105,0,0.50)' : ho ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.07)';
+          ctx.fillStyle = isCurrent ? 'rgba(61,139,110,0.12)' : ho ? 'rgba(61,139,110,0.06)' : 'rgba(61,139,110,0.02)';
+          ctx.strokeStyle = isCurrent ? 'rgba(61,139,110,0.50)' : ho ? 'rgba(61,139,110,0.22)' : 'rgba(61,139,110,0.12)';
           ctx.lineWidth = 1;
           fbRoundRect(ctx, bx, dstartY, dbtnW, dbtnH, 6);
           ctx.fill(); ctx.stroke();
 
-          ctx.font = `${isCurrent ? 700 : 400} 10px Syne, sans-serif`;
-          ctx.fillStyle = isCurrent ? 'rgba(255,105,0,0.90)' : ho ? 'rgba(255,255,255,0.60)' : 'rgba(255,255,255,0.30)';
+          ctx.font = `${isCurrent ? 700 : 400} 10px Inter, sans-serif`;
+          ctx.fillStyle = isCurrent ? 'rgba(61,139,110,0.90)' : ho ? 'rgba(26,34,24,0.70)' : 'rgba(122,140,120,0.55)';
           ctx.textAlign = 'center';
           ctx.fillText(DIFFICULTIES[k].label.toUpperCase(), bx + dbtnW / 2, dstartY + dbtnH / 2);
         });
 
         // Footer
-        ctx.font = `600 10px Syne, sans-serif`;
-        ctx.fillStyle = 'rgba(255,105,0,0.40)';
+        ctx.font = `600 10px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(61,139,110,0.50)';
         ctx.textAlign = 'center';
         ctx.fillText('SPACE TO PLAY AGAIN  ·  ESC TO CHANGE NAME', W/2, H/2 + 210);
         ctx.restore();
@@ -2567,8 +2585,8 @@
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-      ctx.font = `800 ${Math.round(H * 0.046)}px Syne, sans-serif`;
-      ctx.fillStyle = 'rgba(240,160,50,0.92)';
+      ctx.font = `800 ${Math.round(H * 0.046)}px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(61,139,110,0.92)';
       ctx.fillText('CHOOSE DIFFICULTY', W/2, H/2 - 110);
 
       const btnW   = Math.min(175, (W - 140) / 3.4);
@@ -2584,23 +2602,23 @@
         const bx = startX + i * (btnW + gap);
         const ho = diffHover === k;
 
-        ctx.fillStyle   = ho ? 'rgba(240,160,50,0.13)' : 'rgba(255,255,255,0.04)';
-        ctx.strokeStyle = ho ? 'rgba(240,160,50,0.55)' : 'rgba(255,255,255,0.09)';
+        ctx.fillStyle   = ho ? 'rgba(61,139,110,0.10)' : 'rgba(61,139,110,0.03)';
+        ctx.strokeStyle = ho ? 'rgba(61,139,110,0.50)' : 'rgba(61,139,110,0.14)';
         ctx.lineWidth   = 1;
         fbRoundRect(ctx, bx, startY, btnW, btnH, 13);
         ctx.fill(); ctx.stroke();
 
-        ctx.font      = `800 ${Math.round(H * 0.028)}px Syne, sans-serif`;
-        ctx.fillStyle = ho ? 'rgba(240,160,50,0.95)' : 'rgba(255,255,255,0.82)';
+        ctx.font      = `800 ${Math.round(H * 0.028)}px Inter, sans-serif`;
+        ctx.fillStyle = ho ? 'rgba(61,139,110,0.95)' : 'rgba(26,34,24,0.82)';
         ctx.fillText(d.label, bx + btnW/2, startY + btnH * 0.38);
 
-        ctx.font      = `400 11px Syne, sans-serif`;
-        ctx.fillStyle = ho ? 'rgba(240,160,50,0.58)' : 'rgba(255,255,255,0.28)';
+        ctx.font      = `400 11px Inter, sans-serif`;
+        ctx.fillStyle = ho ? 'rgba(61,139,110,0.65)' : 'rgba(122,140,120,0.60)';
         ctx.fillText(d.sub, bx + btnW/2, startY + btnH * 0.70);
       });
 
-      ctx.font = `400 10px Syne, sans-serif`;
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.font = `400 10px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(122,140,120,0.45)';
       ctx.fillText('ESC TO EXIT', W/2, startY + btnH + 42);
       ctx.restore();
     }
@@ -2610,13 +2628,13 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
       // Title
-      ctx.font = `800 ${Math.round(H * 0.044)}px Syne, sans-serif`;
-      ctx.fillStyle = 'rgba(255,105,0,0.92)';
+      ctx.font = `800 ${Math.round(H * 0.044)}px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(61,139,110,0.92)';
       ctx.fillText("WHAT'S YOUR NAME?", W/2, H/2 - 88);
 
       // Subtitle
-      ctx.font = `400 10px Syne, sans-serif`;
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.font = `400 10px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(122,140,120,0.60)';
       ctx.fillText('TYPE YOUR NAME (OPTIONAL)  ·  ENTER TO CONTINUE', W/2, H/2 - 52);
 
       // Input box
@@ -2625,8 +2643,8 @@
       const boxX = (W - boxW) / 2;
       const boxY = H/2 - 22;
 
-      ctx.fillStyle   = 'rgba(255,255,255,0.04)';
-      ctx.strokeStyle = 'rgba(255,105,0,0.42)';
+      ctx.fillStyle   = 'rgba(61,139,110,0.04)';
+      ctx.strokeStyle = 'rgba(61,139,110,0.42)';
       ctx.lineWidth   = 1.5;
       fbRoundRect(ctx, boxX, boxY, boxW, boxH, 10);
       ctx.fill(); ctx.stroke();
@@ -2634,20 +2652,20 @@
       // Name text with blinking cursor
       const blink = Math.floor(ts / 520) % 2 === 0;
       const display = FB.playerName + (blink ? '|' : ' ');
-      ctx.font = `600 ${Math.round(H * 0.026)}px Syne, sans-serif`;
+      ctx.font = `600 ${Math.round(H * 0.026)}px Inter, sans-serif`;
 
       if (FB.playerName) {
-        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fillStyle = 'rgba(26,34,24,0.88)';
         ctx.fillText(display, W/2, boxY + boxH/2);
       } else {
         // Placeholder + cursor
-        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.fillStyle = 'rgba(122,140,120,0.40)';
         ctx.fillText('your name' + (blink ? '|' : ''), W/2, boxY + boxH/2);
       }
 
       // Helper text
-      ctx.font = `400 10px Syne, sans-serif`;
-      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.font = `400 10px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(122,140,120,0.45)';
       ctx.fillText('CLICK ANYWHERE OR PRESS ENTER TO SKIP  ·  ESC TO EXIT', W/2, boxY + boxH + 34);
 
       ctx.restore();
@@ -2754,29 +2772,74 @@
 
   <script>
   // ── WHAT SHOULD PI EAT ──────────────────────────────────────────────────────
-  // Set your Anthropic API key here (get one from console.anthropic.com)
   const MEAL_APIKEY = '';
 
-  const MEAL = {
-    profile: {
-      age:'', sex:'', currentWeight:'', targetWeight:'', height:'', goal:'',
-      conditions:'', medications:'', bloodWork:'', injuries:'',
-      workoutDays:3, workoutTypes:[], restDayActivity:'light',
-      dietType:'non-veg', allergies:[], cuisines:[],
-      spiceTolerance:'medium', mealsPerDay:3,
-      city:'', budgetPerMeal:'200-500', platforms:[], workHours:'',
-      mealType:'order', isWorkoutDay:'', eatenToday:'', timeOfDay:'',
-    },
-    step:0, profileComplete:false, result:null,
-    sessionKey: '',   // set if no hardcoded key — in-memory only
-    keyError: null,   // set when API returns 401/403
-  };
+  // Persisted: array of profile objects in localStorage
+  const PROFILES = { list: [], active: null };
+
+  // Ephemeral: reset on every overlay open
+  const SESSION = { eatenToday: '', isWorkoutDay: '', timeOfDay: '', mealVibe: '' };
+
+  // Overlay UI state
+  const EAT = { step: 0, result: null, sessionKey: '', keyError: null };
+
+  function freshProfile() {
+    return {
+      id: 'profile_' + Date.now(),
+      name: '', age: '', sex: '', currentWeight: '', targetWeight: '',
+      height: '', goal: '', conditions: '', medications: '', bloodWork: '',
+      injuries: '', workoutDays: 3, workoutTypes: [], restDayActivity: 'light',
+      dietType: 'non-veg', allergies: [], cuisines: [], spiceTolerance: 'medium',
+      mealsPerDay: 3, city: '', budgetPerMeal: '200-500', platforms: [],
+      workHours: '', mealType: 'order',
+    };
+  }
+
+  function saveProfiles() {
+    try { localStorage.setItem('pie_meal_profiles', JSON.stringify(PROFILES.list)); } catch(e) {}
+  }
+
+  function loadProfiles() {
+    try {
+      // migrate legacy single-profile key
+      const legacy = localStorage.getItem('pie_meal_profile');
+      if (legacy) {
+        const p = Object.assign(freshProfile(), JSON.parse(legacy));
+        p.id = 'profile_' + Date.now();
+        if (!p.name) p.name = 'Pi';
+        PROFILES.list.push(p);
+        saveProfiles();
+        localStorage.removeItem('pie_meal_profile');
+      }
+      const saved = localStorage.getItem('pie_meal_profiles');
+      if (saved) PROFILES.list = JSON.parse(saved);
+    } catch(e) {}
+  }
+  loadProfiles();
+
+  function resetSession() {
+    const h = new Date().getHours();
+    SESSION.timeOfDay = h<5?'Late night':h<10?'Morning':h<13?'Late morning':h<16?'Afternoon':h<20?'Evening':'Night';
+    SESSION.eatenToday = '';
+    SESSION.isWorkoutDay = '';
+    SESSION.mealVibe = '';
+  }
 
   function openEatOverlay() {
     const ov = document.getElementById('eat-overlay');
-    ov.style.opacity = '0'; ov.style.display = 'block';
+    ov.style.opacity = '0';
+    ov.classList.add('is-open');
+    ov.style.display = '';
     requestAnimationFrame(() => { ov.style.transition='opacity 0.28s ease'; ov.style.opacity='1'; });
-    MEAL.step = MEAL.profileComplete ? 6 : 0;
+    resetSession();
+    if (PROFILES.list.length === 0) {
+      PROFILES.active = freshProfile();
+      EAT.step = 1;
+    } else {
+      PROFILES.active = PROFILES.list[0];
+      EAT.step = 0;
+    }
+    EAT.result = null;
     renderEatStep();
     document.addEventListener('keydown', eatKey);
   }
@@ -2784,7 +2847,7 @@
   function closeEatOverlay() {
     const ov = document.getElementById('eat-overlay');
     ov.style.transition = 'opacity 0.22s ease'; ov.style.opacity = '0';
-    setTimeout(() => { ov.style.display='none'; }, 240);
+    setTimeout(() => { ov.classList.remove('is-open'); ov.style.display = ''; }, 240);
     document.removeEventListener('keydown', eatKey);
   }
 
@@ -2809,21 +2872,21 @@
 
   function renderEatStep() {
     const card = document.getElementById('eat-card');
-    const s = MEAL.step;
-    card.innerHTML = (s <= 6 ? eatProgress(s) : '') + eatStepHTML(s);
+    const s = EAT.step;
+    card.innerHTML = (s >= 1 && s <= 6 ? eatProgress(s) : '') + eatStepHTML(s);
     eatBind(s);
   }
 
   function eatProgress(cur) {
     let h = '<div class="eat-progress">';
-    for (let i = 0; i < 7; i++) {
+    for (let i = 1; i <= 6; i++) {
       h += `<div class="eat-progress-dot ${i<cur?'done':i===cur?'active':''}"></div>`;
     }
     return h + '</div>';
   }
 
   function eatStepHTML(s) {
-    const p = MEAL.profile;
+    const p = PROFILES.active || {};
     const navHTML = (showBack, cta) => `
       <div class="eat-nav">
         ${showBack ? '<button class="eat-btn-back" id="eat-back">← Back</button>' : '<span></span>'}
@@ -2831,204 +2894,270 @@
       </div>`;
 
     switch (s) {
-      case 0: return `
-        <p class="eat-eyebrow">Welcome</p>
-        <h2 class="eat-title">What Should Pi Eat?</h2>
-        <p class="eat-sub">You know what you <em>should</em> eat. You just never decide fast enough when you're hungry.<br><br>One-time setup — then every suggestion is instant.</p>
-        ${navHTML(false, "Let's Go →")}`;
+      case 0: {
+        const h = new Date().getHours();
+        const greet = h<12?'morning':h<17?'afternoon':'evening';
+        const hero = PROFILES.list[0];
+        const goalLabel = {lose:'Lose fat',gain:'Gain muscle',maintain:'Maintain',recomp:'Recomp'}[hero.goal]||hero.goal||'';
+        const heroStats = [
+          goalLabel ? `<span class="eat-stat-chip">${eatH(goalLabel)}</span>` : '',
+          hero.workoutDays > 0 ? `<span class="eat-stat-chip">${hero.workoutDays} workout days</span>` : '',
+          hero.budgetPerMeal ? `<span class="eat-stat-chip eat-stat-amber">${eatH(hero.budgetPerMeal==='under200'?'Under ₹200':hero.budgetPerMeal==='200-500'?'₹200–500':hero.budgetPerMeal==='500-1000'?'₹500–1k':'₹1k+')}</span>` : '',
+        ].filter(Boolean).join('');
+        const othersHTML = PROFILES.list.slice(1).map(p =>
+          `<div class="eat-other-row" data-pid="${eatH(p.id)}">
+            <div class="eat-av eat-av-sm" style="background:var(--amber-lt);color:var(--amber)">${eatH((p.name||'?')[0].toUpperCase())}</div>
+            <div style="flex:1;min-width:0">
+              <div class="eat-other-name">${eatH(p.name)}</div>
+              <div class="eat-other-tag">${[{lose:'Lose fat',gain:'Gain muscle',maintain:'Maintain',recomp:'Recomp'}[p.goal]||'', eatH(p.city||'')].filter(Boolean).join(' · ')}</div>
+            </div>
+            <button class="eat-switch-btn" data-pid="${eatH(p.id)}">Use →</button>
+            <button class="eat-edit-profile-btn" data-pid="${eatH(p.id)}" style="background:none;border:none;font-size:0.62rem;color:var(--muted);cursor:pointer;font-weight:600;font-family:inherit;padding:0 0.25rem;flex-shrink:0">Edit</button>
+            <button class="eat-del-btn" data-pid="${eatH(p.id)}" style="background:none;border:none;font-size:0.62rem;color:#b94040;cursor:pointer;font-weight:700;font-family:inherit;padding:0 0 0 0.15rem;flex-shrink:0" title="Delete profile">✕</button>
+          </div>`
+        ).join('');
+        return `
+          <p class="eat-eyebrow">What Pi Eats</p>
+          <h2 class="eat-title">Good ${greet}, ${eatH(hero.name||'there')} 👋</h2>
+          <div class="eat-hero-card">
+            <div class="eat-hero-top">
+              <div class="eat-av eat-av-lg">${eatH((hero.name||'P')[0].toUpperCase())}</div>
+              <div class="eat-hero-info">
+                <div class="eat-hero-name">${eatH(hero.name||'My Profile')}</div>
+                <div class="eat-hero-sub">${[hero.dietType?({'non-veg':'Non-veg',veg:'Vegetarian',vegan:'Vegan',pesc:'Pescatarian',eggtarian:'Eggtarian'}[hero.dietType]||hero.dietType):'', eatH(hero.city||'')].filter(Boolean).join(' · ')}</div>
+              </div>
+              <button class="eat-go-btn" id="eat-go-hero" data-pid="${eatH(hero.id)}">Let's eat →</button>
+            </div>
+            <div class="eat-stat-row">${heroStats}</div>
+            <div style="text-align:right;margin-top:0.55rem">
+              <button class="eat-edit-profile-btn" data-pid="${eatH(hero.id)}" style="background:none;border:none;font-size:0.62rem;color:var(--muted);cursor:pointer;font-family:inherit;text-decoration:underline;padding:0">Edit profile</button>
+            </div>
+          </div>
+          ${othersHTML}
+          <div class="eat-add-row" id="eat-new-profile">
+            <span class="eat-plus">+</span> New profile
+          </div>`;
+      }
 
-      case 1: return `
-        <p class="eat-eyebrow">Your Body · 1 of 6</p>
-        <h2 class="eat-title">The basics.</h2>
-        <p class="eat-sub">Used to estimate your daily caloric needs.</p>
-        <div class="eat-row">
-          <div class="eat-field"><label class="eat-label">Age</label>
-            <input class="eat-input" id="eat-age" type="number" min="15" max="90" placeholder="28" value="${eatH(p.age)}"></div>
-          <div class="eat-field"><label class="eat-label">Sex at birth</label>
-            <select class="eat-select" id="eat-sex">
-              <option value="">Select</option>
-              <option value="male" ${p.sex==='male'?'selected':''}>Male</option>
-              <option value="female" ${p.sex==='female'?'selected':''}>Female</option>
-              <option value="other" ${p.sex==='other'?'selected':''}>Prefer not to say</option>
-            </select></div>
-        </div>
-        <div class="eat-row">
-          <div class="eat-field"><label class="eat-label">Height (cm)</label>
-            <input class="eat-input" id="eat-height" type="number" placeholder="175" value="${eatH(p.height)}"></div>
-          <div class="eat-field"><label class="eat-label">Current weight (kg)</label>
-            <input class="eat-input" id="eat-cw" type="number" placeholder="72" value="${eatH(p.currentWeight)}"></div>
-        </div>
-        <div class="eat-row">
-          <div class="eat-field"><label class="eat-label">Target weight (kg)</label>
-            <input class="eat-input" id="eat-tw" type="number" placeholder="68" value="${eatH(p.targetWeight)}"></div>
-          <div class="eat-field"><label class="eat-label">Goal</label>
-            <select class="eat-select" id="eat-goal">
-              <option value="">Select</option>
-              <option value="lose" ${p.goal==='lose'?'selected':''}>Lose fat</option>
-              <option value="maintain" ${p.goal==='maintain'?'selected':''}>Maintain</option>
-              <option value="gain" ${p.goal==='gain'?'selected':''}>Gain muscle</option>
-              <option value="recomp" ${p.goal==='recomp'?'selected':''}>Body recomposition</option>
-            </select></div>
-        </div>
-        ${navHTML(true)}`;
+      case 1: {
+        const p = PROFILES.active || {};
+        return `
+          <p class="eat-eyebrow">New profile · 1 of 6</p>
+          <h2 class="eat-title">What should I call you?</h2>
+          <p class="eat-sub">Used in your greeting and profile card.</p>
+          <div class="eat-field">
+            <label class="eat-label">Name</label>
+            <input class="eat-input" id="eat-name" type="text" placeholder="Pi" value="${eatH(p.name||'')}">
+          </div>
+          ${navHTML(false, 'Continue →')}`;
+      }
 
-      case 2: return `
-        <p class="eat-eyebrow">Health Notes · 2 of 6</p>
-        <h2 class="eat-title">Anything I should know?</h2>
-        <p class="eat-sub">All optional. Skip if nothing applies.</p>
-        <div class="eat-field"><label class="eat-label">Medical conditions</label>
-          <textarea class="eat-textarea" id="eat-conditions" placeholder="e.g. PCOS, hypothyroidism, type 2 diabetes...">${eatH(p.conditions)}</textarea></div>
-        <div class="eat-field"><label class="eat-label">Current medications</label>
-          <input class="eat-input" id="eat-meds" type="text" placeholder="e.g. metformin, thyroid meds..." value="${eatH(p.medications)}"></div>
-        <div class="eat-field"><label class="eat-label">Blood work highlights</label>
-          <input class="eat-input" id="eat-blood" type="text" placeholder="e.g. low iron, high cholesterol, vitamin D deficiency..." value="${eatH(p.bloodWork)}"></div>
-        <div class="eat-field"><label class="eat-label">Injuries / physical restrictions</label>
-          <input class="eat-input" id="eat-injuries" type="text" placeholder="e.g. lower back pain, avoid heavy leg days..." value="${eatH(p.injuries)}"></div>
-        ${navHTML(true)}`;
+      case 2: {
+        const p = PROFILES.active || {};
+        return `
+          <p class="eat-eyebrow">Your Body · 2 of 6</p>
+          <h2 class="eat-title">The basics.</h2>
+          <p class="eat-sub">Used to estimate your daily caloric needs.</p>
+          <div class="eat-row">
+            <div class="eat-field"><label class="eat-label">Age</label>
+              <input class="eat-input" id="eat-age" type="number" min="15" max="90" placeholder="28" value="${eatH(p.age||'')}"></div>
+            <div class="eat-field"><label class="eat-label">Sex at birth</label>
+              <select class="eat-select" id="eat-sex">
+                <option value="">Select</option>
+                <option value="male" ${p.sex==='male'?'selected':''}>Male</option>
+                <option value="female" ${p.sex==='female'?'selected':''}>Female</option>
+                <option value="other" ${p.sex==='other'?'selected':''}>Prefer not to say</option>
+              </select></div>
+          </div>
+          <div class="eat-row">
+            <div class="eat-field"><label class="eat-label">Height (cm)</label>
+              <input class="eat-input" id="eat-height" type="number" placeholder="175" value="${eatH(p.height||'')}"></div>
+            <div class="eat-field"><label class="eat-label">Current weight (kg)</label>
+              <input class="eat-input" id="eat-cw" type="number" placeholder="72" value="${eatH(p.currentWeight||'')}"></div>
+          </div>
+          <div class="eat-row">
+            <div class="eat-field"><label class="eat-label">Target weight (kg)</label>
+              <input class="eat-input" id="eat-tw" type="number" placeholder="68" value="${eatH(p.targetWeight||'')}"></div>
+            <div class="eat-field"><label class="eat-label">Goal</label>
+              <select class="eat-select" id="eat-goal">
+                <option value="">Select</option>
+                <option value="lose" ${p.goal==='lose'?'selected':''}>Lose fat</option>
+                <option value="maintain" ${p.goal==='maintain'?'selected':''}>Maintain</option>
+                <option value="gain" ${p.goal==='gain'?'selected':''}>Gain muscle</option>
+                <option value="recomp" ${p.goal==='recomp'?'selected':''}>Body recomposition</option>
+              </select></div>
+          </div>
+          ${navHTML(true)}`;
+      }
 
       case 3: {
-        const wTypes = ['Weightlifting','Running','Cycling','HIIT','Yoga','Swimming','Sports','Walking'];
-        const wChips = wTypes.map(t => eatChip(t,'data-wtype',t, p.workoutTypes.includes(t))).join('');
+        const p = PROFILES.active || {};
         return `
-        <p class="eat-eyebrow">Activity · 3 of 6</p>
-        <h2 class="eat-title">How do you move?</h2>
-        <p class="eat-sub">I'll adjust macro targets based on your training load.</p>
-        <div class="eat-field">
-          <label class="eat-label">Workout days per week: <span id="eat-wd-val" style="color:rgba(255,105,0,0.85)">${p.workoutDays}</span></label>
-          <input class="eat-range" id="eat-wdays" type="range" min="0" max="7" step="1" value="${p.workoutDays}">
-          <div class="eat-range-label"><span>0 — full rest</span><span>7 — daily</span></div>
-        </div>
-        <div class="eat-field"><label class="eat-label">Workout types</label>
-          <div class="eat-chips" id="eat-wtypes">${wChips}</div></div>
-        <div class="eat-field"><label class="eat-label">Rest day activity</label>
-          <select class="eat-select" id="eat-restact">
-            <option value="sedentary" ${p.restDayActivity==='sedentary'?'selected':''}>Very sedentary (desk, no movement)</option>
-            <option value="light" ${(!p.restDayActivity||p.restDayActivity==='light')?'selected':''}>Lightly active (some walking)</option>
-            <option value="moderate" ${p.restDayActivity==='moderate'?'selected':''}>Moderately active (on feet often)</option>
-          </select></div>
-        ${navHTML(true)}`;
+          <p class="eat-eyebrow">Health Notes · 3 of 6</p>
+          <h2 class="eat-title">Anything I should know?</h2>
+          <p class="eat-sub">All optional. Skip if nothing applies.</p>
+          <div class="eat-field"><label class="eat-label">Medical conditions</label>
+            <textarea class="eat-textarea" id="eat-conditions" placeholder="e.g. PCOS, hypothyroidism...">${eatH(p.conditions||'')}</textarea></div>
+          <div class="eat-field"><label class="eat-label">Current medications</label>
+            <input class="eat-input" id="eat-meds" type="text" placeholder="e.g. metformin..." value="${eatH(p.medications||'')}"></div>
+          <div class="eat-field"><label class="eat-label">Blood work highlights</label>
+            <input class="eat-input" id="eat-blood" type="text" placeholder="e.g. low iron, high cholesterol..." value="${eatH(p.bloodWork||'')}"></div>
+          <div class="eat-field"><label class="eat-label">Injuries / physical restrictions</label>
+            <input class="eat-input" id="eat-injuries" type="text" placeholder="e.g. lower back pain..." value="${eatH(p.injuries||'')}"></div>
+          ${navHTML(true)}`;
       }
 
       case 4: {
+        const p = PROFILES.active || {};
+        const wTypes = ['Weightlifting','Running','Cycling','HIIT','Yoga','Swimming','Sports','Walking'];
+        const wChips = wTypes.map(t => eatChip(t,'data-wtype',t, (p.workoutTypes||[]).includes(t))).join('');
+        return `
+          <p class="eat-eyebrow">Activity · 4 of 6</p>
+          <h2 class="eat-title">How do you move?</h2>
+          <div class="eat-field">
+            <label class="eat-label">Workout days per week: <span id="eat-wd-val" style="color:var(--green)">${p.workoutDays||3}</span></label>
+            <input class="eat-range" id="eat-wdays" type="range" min="0" max="7" step="1" value="${p.workoutDays||3}">
+            <div class="eat-range-label"><span>0 — full rest</span><span>7 — daily</span></div>
+          </div>
+          <div class="eat-field"><label class="eat-label">Workout types</label>
+            <div class="eat-chips" id="eat-wtypes">${wChips}</div></div>
+          <div class="eat-field"><label class="eat-label">Rest day activity</label>
+            <select class="eat-select" id="eat-restact">
+              <option value="sedentary" ${p.restDayActivity==='sedentary'?'selected':''}>Very sedentary</option>
+              <option value="light" ${(!p.restDayActivity||p.restDayActivity==='light')?'selected':''}>Lightly active</option>
+              <option value="moderate" ${p.restDayActivity==='moderate'?'selected':''}>Moderately active</option>
+            </select></div>
+          ${navHTML(true)}`;
+      }
+
+      case 5: {
+        const p = PROFILES.active || {};
         const dietOpts = [['non-veg','Non-veg'],['veg','Vegetarian'],['vegan','Vegan'],['pesc','Pescatarian'],['eggtarian','Eggtarian']];
         const allergyOpts = ['Gluten','Dairy','Nuts','Eggs','Soy','Shellfish'];
         const cuisineOpts = ['Indian','Italian','Chinese','Thai','Middle Eastern','Mexican','Continental','Japanese','Korean'];
         const dChips = dietOpts.map(([v,l]) => eatChip(l,'data-diet',v, p.dietType===v)).join('');
-        const aChips = allergyOpts.map(a => eatChip(a,'data-allergy',a, p.allergies.includes(a))).join('');
-        const cChips = cuisineOpts.map(c => eatChip(c,'data-cuisine',c, p.cuisines.includes(c))).join('');
+        const aChips = allergyOpts.map(a => eatChip(a,'data-allergy',a, (p.allergies||[]).includes(a))).join('');
+        const cChips = cuisineOpts.map(c => eatChip(c,'data-cuisine',c, (p.cuisines||[]).includes(c))).join('');
         const spiceLevels = ['none','mild','medium','hot','very hot'];
         return `
-        <p class="eat-eyebrow">Diet & Taste · 4 of 6</p>
-        <h2 class="eat-title">What do you eat?</h2>
-        <div class="eat-field"><label class="eat-label">Diet type</label>
-          <div class="eat-chips" id="eat-diettype">${dChips}</div></div>
-        <div class="eat-field"><label class="eat-label">Allergies / intolerances</label>
-          <div class="eat-chips" id="eat-allergies">${aChips}</div></div>
-        <div class="eat-field"><label class="eat-label">Cuisine preferences</label>
-          <div class="eat-chips" id="eat-cuisines">${cChips}</div></div>
-        <div class="eat-row">
-          <div class="eat-field"><label class="eat-label">Spice tolerance</label>
-            <select class="eat-select" id="eat-spice">
-              ${spiceLevels.map(v=>`<option value="${v}" ${p.spiceTolerance===v?'selected':''}>${v.charAt(0).toUpperCase()+v.slice(1)}</option>`).join('')}
-            </select></div>
-          <div class="eat-field"><label class="eat-label">Meals per day</label>
-            <input class="eat-input" id="eat-meals" type="number" min="1" max="8" value="${p.mealsPerDay}"></div>
-        </div>
-        ${navHTML(true)}`;
-      }
-
-      case 5: {
-        const budgets = [['under200','Under ₹200'],['200-500','₹200 – ₹500'],['500-1000','₹500 – ₹1000'],['above1000','₹1000+']];
-        const platformOpts = ['Swiggy','Zomato','Blinkit','Home cooking','Nearby restaurants'];
-        const bOpts = budgets.map(([v,l])=>`<option value="${v}" ${p.budgetPerMeal===v?'selected':''}>${l}</option>`).join('');
-        const pChips = platformOpts.map(pt => eatChip(pt,'data-platform',pt, p.platforms.includes(pt))).join('');
-        return `
-        <p class="eat-eyebrow">Logistics · 5 of 6</p>
-        <h2 class="eat-title">Where are you?</h2>
-        <div class="eat-row">
-          <div class="eat-field"><label class="eat-label">City</label>
-            <input class="eat-input" id="eat-city" type="text" placeholder="Bangalore, Mumbai..." value="${eatH(p.city)}"></div>
-          <div class="eat-field"><label class="eat-label">Budget per meal</label>
-            <select class="eat-select" id="eat-budget">${bOpts}</select></div>
-        </div>
-        <div class="eat-field"><label class="eat-label">How you usually eat</label>
-          <div class="eat-chips" id="eat-platforms">${pChips}</div></div>
-        <div class="eat-field"><label class="eat-label">Typical work hours</label>
-          <input class="eat-input" id="eat-workhours" type="text" placeholder="e.g. 9am – 7pm" value="${eatH(p.workHours)}"></div>
-        ${navHTML(true)}`;
+          <p class="eat-eyebrow">Diet & Taste · 5 of 6</p>
+          <h2 class="eat-title">What do you eat?</h2>
+          <div class="eat-field"><label class="eat-label">Diet type</label>
+            <div class="eat-chips" id="eat-diettype">${dChips}</div></div>
+          <div class="eat-field"><label class="eat-label">Allergies / intolerances</label>
+            <div class="eat-chips" id="eat-allergies">${aChips}</div></div>
+          <div class="eat-field"><label class="eat-label">Cuisine preferences</label>
+            <div class="eat-chips" id="eat-cuisines">${cChips}</div></div>
+          <div class="eat-row">
+            <div class="eat-field"><label class="eat-label">Spice tolerance</label>
+              <select class="eat-select" id="eat-spice">
+                ${spiceLevels.map(v=>`<option value="${v}" ${p.spiceTolerance===v?'selected':''}>${v.charAt(0).toUpperCase()+v.slice(1)}</option>`).join('')}
+              </select></div>
+            <div class="eat-field"><label class="eat-label">Meals per day</label>
+              <input class="eat-input" id="eat-meals" type="number" min="1" max="8" value="${p.mealsPerDay||3}"></div>
+          </div>
+          ${navHTML(true)}`;
       }
 
       case 6: {
-        const h = new Date().getHours();
-        const tod = h<5?'Late night':h<10?'Morning':h<13?'Late morning / lunch time':h<16?'Afternoon':h<20?'Evening / dinner time':'Night';
-        if (!p.timeOfDay) p.timeOfDay = tod;
+        const p = PROFILES.active || {};
+        const budgets = [['under200','Under ₹200'],['200-500','₹200–₹500'],['500-1000','₹500–₹1000'],['above1000','₹1000+']];
+        const platformOpts = ['Swiggy','Zomato','Blinkit','Home cooking','Nearby restaurants'];
+        const bOpts = budgets.map(([v,l])=>`<option value="${v}" ${p.budgetPerMeal===v?'selected':''}>${l}</option>`).join('');
+        const pChips = platformOpts.map(pt => eatChip(pt,'data-platform',pt, (p.platforms||[]).includes(pt))).join('');
         return `
-        <p class="eat-eyebrow">Right Now · 6 of 6</p>
-        <h2 class="eat-title">What's the situation?</h2>
-        <p class="eat-sub">Context for this exact meal.</p>
-        <div class="eat-field"><label class="eat-label">Time of day</label>
-          <input class="eat-input" id="eat-tod" type="text" value="${eatH(p.timeOfDay)}"></div>
-        <div class="eat-field"><label class="eat-label">Today is a...</label>
-          <div class="eat-toggle-pair">
-            <div class="eat-toggle-btn ${p.isWorkoutDay==='yes'?'selected':''}" data-wday="yes">💪 Workout day</div>
-            <div class="eat-toggle-btn ${p.isWorkoutDay==='no'?'selected':''}" data-wday="no">😴 Rest day</div>
-          </div></div>
-        <div class="eat-field"><label class="eat-label">What have you eaten today?</label>
-          <textarea class="eat-textarea" id="eat-eaten" placeholder="Nothing yet... or list what you've had">${eatH(p.eatenToday)}</textarea></div>
-        <div class="eat-field"><label class="eat-label">For this meal</label>
-          <div class="eat-toggle-pair">
-            <div class="eat-toggle-btn ${p.mealType==='home'?'selected':''}" data-mealtype="home">🏠 Cook at home</div>
-            <div class="eat-toggle-btn ${p.mealType==='order'?'selected':''}" data-mealtype="order">📱 Order out</div>
-          </div></div>
-        <div class="eat-nav">
-          <button class="eat-btn-back" id="eat-back">← Back</button>
-          <button class="eat-btn-next" id="eat-next" style="background:linear-gradient(135deg,#FF7700,#FF3300)">Tell Me What to Eat →</button>
-        </div>`;
+          <p class="eat-eyebrow">Logistics · 6 of 6</p>
+          <h2 class="eat-title">Where are you?</h2>
+          <div class="eat-row">
+            <div class="eat-field"><label class="eat-label">City</label>
+              <input class="eat-input" id="eat-city" type="text" placeholder="Bangalore, Mumbai..." value="${eatH(p.city||'')}"></div>
+            <div class="eat-field"><label class="eat-label">Budget per meal</label>
+              <select class="eat-select" id="eat-budget">${bOpts}</select></div>
+          </div>
+          <div class="eat-field"><label class="eat-label">How you usually eat</label>
+            <div class="eat-chips" id="eat-platforms">${pChips}</div></div>
+          <div class="eat-field"><label class="eat-label">Typical work hours</label>
+            <input class="eat-input" id="eat-workhours" type="text" placeholder="e.g. 9am–7pm" value="${eatH(p.workHours||'')}"></div>
+          ${navHTML(true, 'Save & Continue →')}`;
       }
 
-      case 7: return `
+      case 7: {
+        const p = PROFILES.active || {};
+        const vibes = ['Light & quick','High protein','Comfort food','Something different','Treat yourself'];
+        const vibeChips = vibes.map(v => `
+          <div class="eat-vibe-chip ${SESSION.mealVibe===v?'selected':''}" data-vibe="${eatH(v)}">${eatH(v)}</div>
+        `).join('');
+        const workoutToggle = (p.workoutDays > 0) ? `
+          <div class="eat-field"><label class="eat-label">Today is a...</label>
+            <div class="eat-toggle-pair">
+              <div class="eat-toggle-btn ${SESSION.isWorkoutDay==='yes'?'selected':''}" data-wday="yes">💪 Workout day</div>
+              <div class="eat-toggle-btn ${SESSION.isWorkoutDay==='no'?'selected':''}" data-wday="no">😴 Rest day</div>
+            </div></div>` : '';
+        return `
+          <p class="eat-eyebrow">${eatH(p.name||'You')} · ${eatH(SESSION.timeOfDay)}</p>
+          <h2 class="eat-title">What do you need right now?</h2>
+          <div class="eat-field"><label class="eat-label">Meal vibe</label>
+            <div class="eat-vibe-chips">${vibeChips}</div></div>
+          ${workoutToggle}
+          <div class="eat-field"><label class="eat-label">Eaten today</label>
+            <textarea class="eat-textarea" id="eat-eaten" placeholder="Nothing yet... or list what you've had">${eatH(SESSION.eatenToday)}</textarea></div>
+          <div class="eat-field"><label class="eat-label">For this meal</label>
+            <div class="eat-toggle-pair">
+              <div class="eat-toggle-btn ${(p.mealType||'order')==='home'?'selected':''}" data-mealtype="home">🏠 Cook at home</div>
+              <div class="eat-toggle-btn ${(p.mealType||'order')==='order'?'selected':''}" data-mealtype="order">📱 Order out</div>
+            </div></div>
+          <div class="eat-nav">
+            <button class="eat-btn-back" id="eat-back">← Back</button>
+            <button class="eat-btn-next" id="eat-next" style="background:var(--green);color:#fff">Tell me what to eat →</button>
+          </div>
+          <div style="text-align:center;margin-top:0.75rem">
+            <button id="eat-edit-profile-link" style="background:none;border:none;font-size:0.7rem;color:var(--muted);cursor:pointer;font-family:inherit;text-decoration:underline">Edit profile</button>
+          </div>`;
+      }
+
+      case 8: return `
         <div class="eat-loading">
           <div class="eat-loading-ring"></div>
-          <p style="font-size:0.78rem;color:rgba(255,255,255,0.32);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.35rem">Thinking...</p>
-          <p style="font-size:0.68rem;color:rgba(255,255,255,0.15)">Calculating macros · Checking your history · Scoping options</p>
+          <p style="font-size:0.78rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.35rem">Thinking...</p>
+          <p style="font-size:0.68rem;color:var(--muted);opacity:0.6">Calculating macros · Checking your history · Scoping options</p>
         </div>`;
 
-      case 8: {
-        const r = MEAL.result;
-        if (!r) return '<p style="text-align:center;color:rgba(255,255,255,0.28);padding:2rem;font-size:0.85rem">No result.</p>';
+      case 9: {
+        const r = EAT.result;
+        const p = PROFILES.active || {};
+        if (!r) return '<p style="text-align:center;color:var(--muted);padding:2rem;font-size:0.85rem">No result.</p>';
         const macrosH = (r.macros||[]).map(m=>`
           <div class="eat-macro">
-            <div class="eat-macro-val">${eatH(m.value)}</div>
+            <div class="eat-macro-val" style="color:var(--green)">${eatH(m.value)}</div>
             <div class="eat-macro-label">${eatH(m.label)}</div>
           </div>`).join('');
         return `
-          <p class="eat-eyebrow">Your meal · ${eatH(p.timeOfDay||'')}</p>
-          <div class="eat-result-dish">${eatH(r.dish)}</div>
-          <p class="eat-result-meta">${eatH(r.category||'')}</p>
+          <p class="eat-eyebrow">Your meal · ${eatH(SESSION.timeOfDay||'')}</p>
+          <div class="eat-result-dish" style="color:var(--green)">${eatH(r.dish)}</div>
+          <p class="eat-result-meta" style="color:var(--muted)">${eatH(r.category||'')}</p>
           ${macrosH ? `<div class="eat-result-macros">${macrosH}</div>` : ''}
           <p class="eat-result-why">${eatH(r.why||'')}</p>
           ${r.where ? `<p class="eat-result-where">${eatH(r.where)}</p>` : ''}
           <div class="eat-nav" style="margin-top:1.8rem">
-            <button class="eat-btn-back" id="eat-edit-profile" style="color:rgba(255,105,0,0.48)">Edit profile</button>
-            <button class="eat-btn-next" id="eat-again">Another option →</button>
+            <button class="eat-btn-back" id="eat-edit-profile" style="color:var(--muted);font-size:0.74rem">Edit profile</button>
+            <button class="eat-btn-next" id="eat-again" style="background:var(--green);color:#fff">Another option →</button>
           </div>`;
       }
 
-      case 9: return `
+      case 10: return `
         <p class="eat-eyebrow">One more thing</p>
         <h2 class="eat-title" style="font-size:1.4rem;margin-bottom:0.5rem">Anthropic API Key</h2>
-        ${MEAL.keyError ? `<p style="font-size:0.74rem;color:rgba(255,80,60,0.85);background:rgba(255,60,40,0.08);border:1px solid rgba(255,60,40,0.2);border-radius:8px;padding:0.6rem 0.8rem;margin-bottom:1rem;line-height:1.5">${eatH(MEAL.keyError)}</p>` : ''}
-        <p style="font-size:0.78rem;color:rgba(255,255,255,0.38);line-height:1.6;margin-bottom:1.5rem">
+        ${EAT.keyError ? `<p style="font-size:0.74rem;color:#c0392b;background:#fdf2f2;border:1px solid #f5c6cb;border-radius:8px;padding:0.6rem 0.8rem;margin-bottom:1rem;line-height:1.5">${eatH(EAT.keyError)}</p>` : ''}
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:1.5rem">
           Needed to generate your suggestion. Stays in memory — gone when you close the tab.<br>
-          Get one free at <span style="color:rgba(245,212,138,0.7)">console.anthropic.com</span>
+          Get one free at <span style="color:var(--green)">console.anthropic.com</span>
         </p>
         <input id="eat-keyinput" class="eat-input" type="password"
           placeholder="sk-ant-…" autocomplete="off" spellcheck="false"
-          style="font-family:monospace;font-size:0.78rem;letter-spacing:0.04em"
-          value="" />
+          style="font-family:monospace;font-size:0.78rem;letter-spacing:0.04em" value="" />
         <div class="eat-nav" style="margin-top:1.4rem">
           <button class="eat-btn-back" id="eat-back">← Back</button>
-          <button class="eat-btn-next" id="eat-next">Get suggestion →</button>
+          <button class="eat-btn-next" id="eat-next" style="background:var(--green);color:#fff">Get suggestion →</button>
         </div>`;
 
       default: return '';
@@ -3038,62 +3167,116 @@
   // ── Event binding ─────────────────────────────────────────────────────────
 
   function eatBind(s) {
-    const p = MEAL.profile;
+    const p = PROFILES.active || {};
     document.getElementById('eat-next')?.addEventListener('click', () => eatNext(s));
     document.getElementById('eat-back')?.addEventListener('click', () => eatBack(s));
 
-    if (s === 3) {
+    if (s === 0) {
+      document.getElementById('eat-go-hero')?.addEventListener('click', e => {
+        const pid = e.currentTarget.dataset.pid;
+        PROFILES.active = PROFILES.list.find(pr => pr.id === pid) || PROFILES.list[0];
+        resetSession();
+        EAT.step = 7; renderEatStep();
+      });
+      document.querySelectorAll('.eat-switch-btn').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = e.currentTarget.dataset.pid;
+        PROFILES.active = PROFILES.list.find(pr => pr.id === pid) || PROFILES.list[0];
+        resetSession();
+        EAT.step = 7; renderEatStep();
+      }));
+      document.getElementById('eat-new-profile')?.addEventListener('click', () => {
+        PROFILES.active = freshProfile();
+        EAT.step = 1; renderEatStep();
+      });
+      document.querySelectorAll('.eat-edit-profile-btn').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = e.currentTarget.dataset.pid;
+        PROFILES.active = PROFILES.list.find(pr => pr.id === pid) || PROFILES.list[0];
+        EAT.step = 1; renderEatStep();
+      }));
+      document.querySelectorAll('.eat-del-btn').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = e.currentTarget.dataset.pid;
+        const name = PROFILES.list.find(pr => pr.id === pid)?.name || 'this profile';
+        if (!confirm(`Delete ${name}?`)) return;
+        PROFILES.list = PROFILES.list.filter(pr => pr.id !== pid);
+        saveProfiles();
+        if (PROFILES.list.length === 0) { PROFILES.active = freshProfile(); EAT.step = 1; }
+        else { PROFILES.active = PROFILES.list[0]; EAT.step = 0; }
+        renderEatStep();
+      }));
+    }
+
+    if (s === 4) {
       document.getElementById('eat-wdays')?.addEventListener('input', e => {
         p.workoutDays = +e.target.value;
         const lbl = document.getElementById('eat-wd-val');
         if (lbl) lbl.textContent = e.target.value;
       });
       document.querySelectorAll('#eat-wtypes .eat-chip').forEach(c => c.addEventListener('click', () => {
-        const t = c.dataset.wtype, i = p.workoutTypes.indexOf(t);
+        const t = c.dataset.wtype, i = (p.workoutTypes||[]).indexOf(t);
+        if (!p.workoutTypes) p.workoutTypes = [];
         i === -1 ? p.workoutTypes.push(t) : p.workoutTypes.splice(i,1);
         c.classList.toggle('selected');
       }));
     }
-    if (s === 4) {
+
+    if (s === 5) {
       document.querySelectorAll('#eat-diettype .eat-chip').forEach(c => c.addEventListener('click', () => {
         p.dietType = c.dataset.diet;
         document.querySelectorAll('#eat-diettype .eat-chip').forEach(x => x.classList.remove('selected'));
         c.classList.add('selected');
       }));
       document.querySelectorAll('#eat-allergies .eat-chip').forEach(c => c.addEventListener('click', () => {
-        const a = c.dataset.allergy, i = p.allergies.indexOf(a);
+        const a = c.dataset.allergy, i = (p.allergies||[]).indexOf(a);
+        if (!p.allergies) p.allergies = [];
         i === -1 ? p.allergies.push(a) : p.allergies.splice(i,1); c.classList.toggle('selected');
       }));
       document.querySelectorAll('#eat-cuisines .eat-chip').forEach(c => c.addEventListener('click', () => {
-        const cu = c.dataset.cuisine, i = p.cuisines.indexOf(cu);
+        const cu = c.dataset.cuisine, i = (p.cuisines||[]).indexOf(cu);
+        if (!p.cuisines) p.cuisines = [];
         i === -1 ? p.cuisines.push(cu) : p.cuisines.splice(i,1); c.classList.toggle('selected');
       }));
     }
-    if (s === 5) {
+
+    if (s === 6) {
       document.querySelectorAll('#eat-platforms .eat-chip').forEach(c => c.addEventListener('click', () => {
-        const pt = c.dataset.platform, i = p.platforms.indexOf(pt);
+        const pt = c.dataset.platform, i = (p.platforms||[]).indexOf(pt);
+        if (!p.platforms) p.platforms = [];
         i === -1 ? p.platforms.push(pt) : p.platforms.splice(i,1); c.classList.toggle('selected');
       }));
     }
-    if (s === 6) {
+
+    if (s === 7) {
+      document.querySelectorAll('.eat-vibe-chip').forEach(c => c.addEventListener('click', () => {
+        SESSION.mealVibe = c.dataset.vibe;
+        document.querySelectorAll('.eat-vibe-chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+      }));
       document.querySelectorAll('[data-wday]').forEach(b => b.addEventListener('click', () => {
-        p.isWorkoutDay = b.dataset.wday;
+        SESSION.isWorkoutDay = b.dataset.wday;
         document.querySelectorAll('[data-wday]').forEach(x => x.classList.remove('selected'));
         b.classList.add('selected');
       }));
       document.querySelectorAll('[data-mealtype]').forEach(b => b.addEventListener('click', () => {
-        p.mealType = b.dataset.mealtype;
+        if (PROFILES.active) PROFILES.active.mealType = b.dataset.mealtype;
         document.querySelectorAll('[data-mealtype]').forEach(x => x.classList.remove('selected'));
         b.classList.add('selected');
       }));
+      document.getElementById('eat-edit-profile-link')?.addEventListener('click', () => {
+        EAT.step = 2; renderEatStep();
+      });
     }
-    if (s === 8) {
-      document.getElementById('eat-again')?.addEventListener('click', () => { MEAL.step=6; renderEatStep(); });
-      document.getElementById('eat-edit-profile')?.addEventListener('click', () => { MEAL.step=1; renderEatStep(); });
-    }
+
     if (s === 9) {
+      document.getElementById('eat-again')?.addEventListener('click', () => { EAT.step=7; renderEatStep(); });
+      document.getElementById('eat-edit-profile')?.addEventListener('click', () => { EAT.step=2; renderEatStep(); });
+    }
+
+    if (s === 10) {
       document.getElementById('eat-keyinput')?.addEventListener('keydown', e => {
-        if (e.key === 'Enter') eatNext(9);
+        if (e.key === 'Enter') eatNext(10);
       });
     }
   }
@@ -3101,52 +3284,61 @@
   // ── Save fields ───────────────────────────────────────────────────────────
 
   function eatSave(s) {
-    const p = MEAL.profile;
+    const p = PROFILES.active;
+    if (!p) return;
     const v = id => document.getElementById(id)?.value ?? '';
     switch (s) {
-      case 1:
+      case 1: p.name = v('eat-name'); break;
+      case 2:
         p.age=v('eat-age'); p.sex=v('eat-sex'); p.height=v('eat-height');
         p.currentWeight=v('eat-cw'); p.targetWeight=v('eat-tw'); p.goal=v('eat-goal'); break;
-      case 2:
+      case 3:
         p.conditions=v('eat-conditions'); p.medications=v('eat-meds');
         p.bloodWork=v('eat-blood'); p.injuries=v('eat-injuries'); break;
-      case 3: p.workoutDays=+(v('eat-wdays')||3); p.restDayActivity=v('eat-restact')||'light'; break;
-      case 4: p.spiceTolerance=v('eat-spice')||'medium'; p.mealsPerDay=+(v('eat-meals')||3); break;
-      case 5: p.city=v('eat-city'); p.budgetPerMeal=v('eat-budget')||'200-500'; p.workHours=v('eat-workhours'); break;
-      case 6: p.timeOfDay=v('eat-tod'); p.eatenToday=v('eat-eaten'); break;
-      case 9: {
-        const k = (document.getElementById('eat-keyinput')?.value || '').trim();
-        if (k) MEAL.sessionKey = k;
-        break;
+      case 4: p.workoutDays=+(v('eat-wdays')||3); p.restDayActivity=v('eat-restact')||'light'; break;
+      case 5: p.spiceTolerance=v('eat-spice')||'medium'; p.mealsPerDay=+(v('eat-meals')||3); break;
+      case 6: p.city=v('eat-city'); p.budgetPerMeal=v('eat-budget')||'200-500'; p.workHours=v('eat-workhours'); break;
+      case 7: SESSION.eatenToday=v('eat-eaten'); break;
+      case 10: {
+        const k = (document.getElementById('eat-keyinput')?.value||'').trim();
+        if (k) EAT.sessionKey = k; break;
       }
     }
   }
 
   function eatNext(s) {
     eatSave(s);
-    if (s === 6 || s === 9) {
-      const key = MEAL_APIKEY || MEAL.sessionKey;
-      if (!key) {
-        // need a key — show the key entry step
-        MEAL.step = 9; renderEatStep(); return;
-      }
-      MEAL.step = 7; renderEatStep(); callMealAPI(); return;
+    if (s === 6) {
+      const existing = PROFILES.list.find(p => p.id === PROFILES.active.id);
+      if (!existing) PROFILES.list.push(PROFILES.active);
+      saveProfiles();
     }
-    MEAL.step = s + 1; renderEatStep();
+    if (s === 7 || s === 10) {
+      const key = MEAL_APIKEY || EAT.sessionKey;
+      if (!key) { EAT.step = 10; renderEatStep(); return; }
+      saveProfiles();
+      EAT.step = 8; renderEatStep(); callMealAPI(); return;
+    }
+    EAT.step = s + 1; renderEatStep();
   }
 
   function eatBack(s) {
     eatSave(s);
-    if (s <= 0) { closeEatOverlay(); return; }
-    // step 9 (key entry) is a detour — go back to step 6, not step 8
-    MEAL.step = (s === 9) ? 6 : s - 1;
-    renderEatStep();
+    if (s <= 1) {
+      if (PROFILES.list.length === 0) { closeEatOverlay(); return; }
+      EAT.step = 0; renderEatStep(); return;
+    }
+    if (s === 10) { EAT.step = 7; renderEatStep(); return; }
+    if (s === 7) { EAT.step = 0; renderEatStep(); return; }
+    EAT.step = s - 1; renderEatStep();
   }
 
   // ── API call ──────────────────────────────────────────────────────────────
 
   async function callMealAPI() {
-    const p = MEAL.profile;
+    const p = PROFILES.active || {};
+    const h = new Date().getHours();
+    const mealSlot = h < 5 ? 'a late-night snack' : h < 10 ? 'breakfast' : h < 14 ? 'lunch' : h < 17 ? 'an afternoon snack' : h < 21 ? 'dinner' : 'a late-night snack';
     const lines = [
       'USER PROFILE:',
       p.age        ? `Age: ${p.age}, Sex: ${p.sex}` : '',
@@ -3157,39 +3349,42 @@
       p.bloodWork  ? `Blood work: ${p.bloodWork}` : '',
       p.injuries   ? `Injuries/restrictions: ${p.injuries}` : '',
       `Workout days/week: ${p.workoutDays}`,
-      p.workoutTypes.length ? `Workout types: ${p.workoutTypes.join(', ')}` : '',
+      p.workoutTypes&&p.workoutTypes.length ? `Workout types: ${p.workoutTypes.join(', ')}` : '',
       `Rest day activity: ${p.restDayActivity}`,
       `Diet type: ${p.dietType}`,
-      p.allergies.length  ? `Allergies/intolerances: ${p.allergies.join(', ')}` : '',
-      p.cuisines.length   ? `Cuisine preferences: ${p.cuisines.join(', ')}` : '',
+      p.allergies&&p.allergies.length   ? `Allergies: ${p.allergies.join(', ')}` : '',
+      p.cuisines&&p.cuisines.length     ? `Cuisine preferences: ${p.cuisines.join(', ')}` : '',
       `Spice tolerance: ${p.spiceTolerance}, Meals per day: ${p.mealsPerDay}`,
       p.city       ? `City: ${p.city}` : '',
       `Budget per meal: ${p.budgetPerMeal}`,
-      p.platforms.length  ? `Order platforms: ${p.platforms.join(', ')}` : '',
+      p.platforms&&p.platforms.length   ? `Order platforms: ${p.platforms.join(', ')}` : '',
       p.workHours  ? `Typical work hours: ${p.workHours}` : '',
       '',
       'RIGHT NOW:',
-      `Time: ${p.timeOfDay}`,
-      `Today: ${p.isWorkoutDay==='yes'?'WORKOUT DAY':p.isWorkoutDay==='no'?'REST DAY':'not specified'}`,
-      `Eaten today: ${p.eatenToday||'nothing yet'}`,
-      `This meal: ${p.mealType==='home'?'cooking at home':'ordering via Swiggy/Zomato'}`,
+      `Time: ${SESSION.timeOfDay}`,
+      SESSION.isWorkoutDay ? `Today: ${SESSION.isWorkoutDay==='yes'?'WORKOUT DAY':'REST DAY'}` : '',
+      SESSION.mealVibe     ? `Meal vibe: ${SESSION.mealVibe}` : '',
+      `Eaten today: ${SESSION.eatenToday||'nothing yet'}`,
+      `This meal: ${(p.mealType||'order')==='home'?'cooking at home':'ordering via Swiggy/Zomato'}`,
       '',
-      `TASK: Suggest ONE specific meal for right now. Consider the remaining daily macro budget based on what they've already eaten. Be very specific — dish name, not just a food category. If ordering, name an exact dish that actually exists on Swiggy/Zomato in ${p.city||'their city'} and what search term to use.`,
+      (p.mealType||'order')==='home'
+        ? `TASK: Suggest ONE specific ${mealSlot} to cook at home. Consider the remaining daily macro budget based on what they've already eaten. Be very specific — exact dish name, not a food category. The suggestion must be appropriate for ${mealSlot}. List the key ingredients needed in the "where" field.`
+        : `TASK: Suggest ONE specific ${mealSlot} to order right now. Consider the remaining daily macro budget based on what they've already eaten. Be very specific — name an exact dish that exists on Swiggy/Zomato in ${p.city||'their city'} and the search term to use in the "where" field. The suggestion must be appropriate for ${mealSlot}.`,
     ].filter(Boolean).join('\n');
 
     try {
       const resp = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: {
-          'x-api-key': MEAL_APIKEY || MEAL.sessionKey,
+          'x-api-key': MEAL_APIKEY || EAT.sessionKey,
           'anthropic-version': '2023-06-01',
           'content-type': 'application/json',
           'anthropic-dangerous-direct-browser-access': 'true',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-4-5',
           max_tokens: 512,
-          system: `You are a precision sports nutritionist. Respond ONLY with valid JSON — no prose, no markdown fences, no explanation outside the JSON. Exact schema: {"dish":"specific dish name","category":"brief meal descriptor e.g. High-protein lunch","macros":[{"label":"Calories","value":"~NNN kcal"},{"label":"Protein","value":"NNg"},{"label":"Carbs","value":"NNg"},{"label":"Fat","value":"NNg"}],"why":"1-2 sentences: why this fits their goals and context right now. Be specific, not generic.","where":"If ordering: exact search term + what app. If cooking: 3-4 key ingredients they need."}`,
+          system: `You are a precision sports nutritionist. Respond ONLY with valid JSON — no prose, no markdown fences. Schema: {"dish":"specific dish name","category":"brief meal descriptor","macros":[{"label":"Calories","value":"~NNN kcal"},{"label":"Protein","value":"NNg"},{"label":"Carbs","value":"NNg"},{"label":"Fat","value":"NNg"}],"why":"1-2 sentences why this fits right now. Be specific.","where":"If ordering: exact search term + app. If cooking: 3-4 key ingredients."}`,
           messages: [{ role:'user', content:lines }],
         }),
       });
@@ -3197,13 +3392,8 @@
       if (!resp.ok) {
         const e = await resp.json().catch(() => ({}));
         const msg = e?.error?.message || `API error ${resp.status}`;
-        // auth error — clear bad key and send back to key entry
         if (resp.status === 401 || resp.status === 403) {
-          MEAL.sessionKey = '';
-          MEAL.keyError = msg;
-          MEAL.step = 9;
-          renderEatStep();
-          return;
+          EAT.sessionKey = ''; EAT.keyError = msg; EAT.step = 10; renderEatStep(); return;
         }
         throw new Error(msg);
       }
@@ -3211,11 +3401,10 @@
       const text = data?.content?.[0]?.text || '';
       const match = text.match(/\{[\s\S]*\}/);
       if (!match) throw new Error('Unexpected response format from API.');
-      MEAL.result = JSON.parse(match[0]);
-      MEAL.profileComplete = true;
-      MEAL.keyError = null;
+      EAT.result = JSON.parse(match[0]);
+      EAT.keyError = null;
     } catch (err) {
-      MEAL.result = {
+      EAT.result = {
         dish: 'Could not get a suggestion',
         category: 'Error',
         macros: [],
@@ -3223,7 +3412,7 @@
         where: null,
       };
     }
-    MEAL.step = 8;
+    EAT.step = 9;
     renderEatStep();
   }
   </script>
@@ -3565,57 +3754,6 @@
     document.getElementById('dj-play-btn').addEventListener('click',  djTogglePlay);
     document.getElementById('dj-close-btn').addEventListener('click', toggleDjPanel);
   }
-
-  // ── RAGAS ─────────────────────────────────────────────────────────────────
-  const RAGAS = [
-    { name:'Yaman',    notes:['C3','D3','E3','F#3','G3','A3','B3','C4','D4','E4','F#4','G4','A4','B4','C5'], hint:'Evening · serene, devotional' },
-    { name:'Bhairav',  notes:['C3','Db3','E3','F3','G3','Ab3','B3','C4','Db4','E4','F4','G4','Ab4','B4','C5'], hint:'Dawn · intense, majestic' },
-    { name:'Darbari',  notes:['C3','D3','Eb3','F3','G3','Ab3','Bb3','C4','D4','Eb4','F4','G4','Ab4','Bb4','C5'], hint:'Night · deep, meditative' },
-    { name:'Bhimpalasi', notes:['C3','D3','Eb3','F3','G3','A3','Bb3','C4','D4','Eb4','F4','G4','A4','Bb4','C5'], hint:'Afternoon · longing, romantic' },
-    { name:'Malkauns', notes:['C3','Eb3','F3','Ab3','Bb3','C4','Eb4','F4','Ab4','Bb4','C5','Eb5','F5'], hint:'Midnight · powerful, pentatonic' },
-  ];
-  let ragaOn = false, activeRaga = null;
-
-  function renderRagaList() {
-    const list = document.getElementById('raga-list');
-    list.innerHTML = RAGAS.map((r,i) =>
-      `<button class="dj-raga-btn ${activeRaga===i?'sel':''}" data-raga="${i}">${r.name}<span class="raga-hint">${r.hint}</span></button>`
-    ).join('');
-    list.querySelectorAll('.dj-raga-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.raga);
-        activeRaga = (activeRaga === idx) ? null : idx;
-        renderRagaList();
-        applyRaga();
-      });
-    });
-  }
-
-  function applyRaga() {
-    if (ragaOn && activeRaga !== null) {
-      // Override all instrument scales with the selected raga notes
-      const notes = RAGAS[activeRaga].notes;
-      Object.keys(SESSION_MOOD).forEach(k => { SESSION_MOOD[k] = notes; });
-    } else {
-      // Restore original session moods
-      Object.keys(MOODS).forEach(k => {
-        SESSION_MOOD[k] = MOODS[k][Math.floor(Math.random() * MOODS[k].length)];
-      });
-    }
-  }
-
-  document.getElementById('raga-toggle').addEventListener('click', () => {
-    ragaOn = !ragaOn;
-    const sw = document.getElementById('raga-switch');
-    const lb = document.getElementById('raga-toggle-label');
-    const list = document.getElementById('raga-list');
-    sw.classList.toggle('on', ragaOn);
-    lb.textContent = ragaOn ? 'On' : 'Off';
-    list.style.opacity = ragaOn ? '1' : '0.35';
-    list.style.pointerEvents = ragaOn ? 'auto' : 'none';
-    applyRaga();
-  });
-  renderRagaList();
 
   document.getElementById('dj-tab').addEventListener('click', () => {
     toggleDjPanel();
