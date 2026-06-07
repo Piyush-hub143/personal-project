@@ -3339,11 +3339,20 @@
     const p = PROFILES.active || {};
     const h = new Date().getHours();
     const mealSlot = h < 5 ? 'a late-night snack' : h < 10 ? 'breakfast' : h < 14 ? 'lunch' : h < 17 ? 'an afternoon snack' : h < 21 ? 'dinner' : 'a late-night snack';
+    const vibe = (SESSION.mealVibe || '').trim();
+    const indulgentVibe = /treat yourself|comfort food|something different/i.test(vibe);
     const lines = [
-      'USER PROFILE:',
+      'WHAT THEY WANT RIGHT NOW (PRIMARY SIGNAL):',
+      vibe ? `Meal vibe: ${vibe}${indulgentVibe ? '  ← INDULGENT. Suggest something they would actually crave, not the "healthy" version.' : ''}` : 'Meal vibe: (not specified — use today\'s context to infer)',
+      `Eaten today: ${SESSION.eatenToday||'nothing yet'}`,
+      `Time: ${SESSION.timeOfDay} · Meal slot: ${mealSlot}`,
+      SESSION.isWorkoutDay ? `Today: ${SESSION.isWorkoutDay==='yes'?'WORKOUT DAY':'REST DAY'}` : '',
+      `This meal: ${(p.mealType||'order')==='home'?'cooking at home':'ordering via Swiggy/Zomato'}`,
+      '',
+      'USER PROFILE (background context — do not over-weight):',
       p.age        ? `Age: ${p.age}, Sex: ${p.sex}` : '',
       p.height     ? `Height: ${p.height}cm, Current weight: ${p.currentWeight}kg, Target: ${p.targetWeight}kg` : '',
-      p.goal       ? `Goal: ${p.goal}` : '',
+      p.goal       ? `Long-term goal: ${p.goal}` : '',
       p.conditions ? `Medical conditions: ${p.conditions}` : '',
       p.medications? `Medications: ${p.medications}` : '',
       p.bloodWork  ? `Blood work: ${p.bloodWork}` : '',
@@ -3360,17 +3369,22 @@
       p.platforms&&p.platforms.length   ? `Order platforms: ${p.platforms.join(', ')}` : '',
       p.workHours  ? `Typical work hours: ${p.workHours}` : '',
       '',
-      'RIGHT NOW:',
-      `Time: ${SESSION.timeOfDay}`,
-      SESSION.isWorkoutDay ? `Today: ${SESSION.isWorkoutDay==='yes'?'WORKOUT DAY':'REST DAY'}` : '',
-      SESSION.mealVibe     ? `Meal vibe: ${SESSION.mealVibe}` : '',
-      `Eaten today: ${SESSION.eatenToday||'nothing yet'}`,
-      `This meal: ${(p.mealType||'order')==='home'?'cooking at home':'ordering via Swiggy/Zomato'}`,
-      '',
       (p.mealType||'order')==='home'
-        ? `TASK: Suggest ONE specific ${mealSlot} to cook at home. Consider the remaining daily macro budget based on what they've already eaten. Be very specific — exact dish name, not a food category. The suggestion must be appropriate for ${mealSlot}. List the key ingredients needed in the "where" field.`
-        : `TASK: Suggest ONE specific ${mealSlot} to order right now. Consider the remaining daily macro budget based on what they've already eaten. Be very specific — name an exact dish that exists on Swiggy/Zomato in ${p.city||'their city'} and the search term to use in the "where" field. The suggestion must be appropriate for ${mealSlot}.`,
+        ? `TASK: Suggest ONE specific ${mealSlot} to cook at home that the person will be genuinely happy to eat right now. The vibe at the top is the primary signal — honor it. Be very specific (exact dish name, not a category). List the key ingredients needed in the "where" field.`
+        : `TASK: Suggest ONE specific ${mealSlot} to order right now from Swiggy/Zomato in ${p.city||'their city'} that the person will be genuinely happy to eat. The vibe at the top is the primary signal — honor it. Name an exact dish that exists on those apps, and the search term to use, in the "where" field.`,
     ].filter(Boolean).join('\n');
+
+    const systemPrompt = `You are a thoughtful food companion suggesting what a real person should eat right now. You are NOT a nutritionist optimizing macros — you are someone who reads the room and suggests what they'll actually enjoy.
+
+HARD RULES:
+1. The meal vibe is the strongest signal. "Treat yourself" / "Comfort food" / "Something different" means INDULGENT — burgers, biryani, pizza, pasta, ice cream, desserts, street food are all fair game. Do NOT steer toward "the healthy version" or moralize. Do NOT suggest a salad when they asked for a treat.
+2. Do NOT default to paneer or chicken dishes. Those are pattern-match defaults — avoid them unless the user's cuisine preferences or explicit cravings point there. Indian food has hundreds of dishes; explore beyond the obvious protein anchors.
+3. Read "Eaten today" literally. If they've already had high-protein meals, do NOT suggest more protein-anchored food — they need variety, carbs, or indulgence instead.
+4. The long-term goal (lose / gain / maintain) is background, not the main filter for a single meal. One indulgent meal won't derail anyone.
+5. Macros in the response are descriptive (estimated for the dish you suggest), not prescriptive. Don't pick the dish to hit a macro target — pick the dish, then estimate its macros.
+6. The "why" should explain why this dish fits the MOOD and MOMENT, not lecture about protein/macros.
+
+Respond ONLY with valid JSON — no prose, no markdown fences. Schema: {"dish":"specific dish name","category":"brief meal descriptor","macros":[{"label":"Calories","value":"~NNN kcal"},{"label":"Protein","value":"NNg"},{"label":"Carbs","value":"NNg"},{"label":"Fat","value":"NNg"}],"why":"1-2 sentences why this fits the vibe and moment. Be specific. Do not preach.","where":"If ordering: exact search term + app. If cooking: 3-4 key ingredients."}`;
 
     try {
       const resp = await fetch('https://api.anthropic.com/v1/messages', {
@@ -3384,7 +3398,7 @@
         body: JSON.stringify({
           model: 'claude-sonnet-4-5',
           max_tokens: 512,
-          system: `You are a precision sports nutritionist. Respond ONLY with valid JSON — no prose, no markdown fences. Schema: {"dish":"specific dish name","category":"brief meal descriptor","macros":[{"label":"Calories","value":"~NNN kcal"},{"label":"Protein","value":"NNg"},{"label":"Carbs","value":"NNg"},{"label":"Fat","value":"NNg"}],"why":"1-2 sentences why this fits right now. Be specific.","where":"If ordering: exact search term + app. If cooking: 3-4 key ingredients."}`,
+          system: systemPrompt,
           messages: [{ role:'user', content:lines }],
         }),
       });
